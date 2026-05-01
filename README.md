@@ -2,6 +2,10 @@
 
 An educational project that builds from basics to deep mastery. Learn what happens when you have more than one copy of the truth.
 
+## Start Here
+
+**[The FoodDash Story](docs/fooddash_scenario.md)** — Read this first. It's the continuous narrative that ties every chapter together: why each solution was chosen, what tradeoff it made, and what failure forced the next evolution. Each chapter teaches a concept; the story teaches the *thinking*.
+
 ## The Approach
 
 A single evolving case study — **FoodDash Orders Across Data Centers** — where each chapter introduces a new consistency model or consensus protocol *because* the previous approach breaks under a new failure scenario. Feel the pain before learning the cure.
