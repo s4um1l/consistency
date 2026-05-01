@@ -1,0 +1,109 @@
+{
+  "nodes": [
+    "mumbai",
+    "singapore",
+    "frankfurt"
+  ],
+  "chapter": "ch00",
+  "title": "Clock Skew",
+  "timeline": [
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "mumbai",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "singapore",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "frankfurt",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "write",
+        "msg_id": 0,
+        "payload": {
+          "key": "customer_address",
+          "value": "123 Marine Drive"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "singapore",
+      "details": {
+        "dst": "singapore",
+        "msg_type": "write",
+        "msg_id": 1,
+        "payload": {
+          "key": "customer_address",
+          "value": "456 Orchard Road"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "singapore",
+      "details": {
+        "src": "singapore",
+        "msg_type": "write",
+        "msg_id": 1,
+        "payload": {
+          "key": "customer_address",
+          "value": "456 Orchard Road"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "customer_address",
+        "value": {
+          "value": "456 Orchard Road",
+          "timestamp": -8.0
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "write",
+        "msg_id": 0,
+        "payload": {
+          "key": "customer_address",
+          "value": "123 Marine Drive"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "customer_address",
+        "value": {
+          "value": "123 Marine Drive",
+          "timestamp": 12.0
+        }
+      }
+    }
+  ]
+}

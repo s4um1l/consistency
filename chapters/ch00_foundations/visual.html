@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch00: Foundations — Why Distributed Systems Are Hard</title>
+<style>
+:root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --border: #2a2d3a;
+    --text: #e1e4ed;
+    --text-dim: #8b8fa3;
+    --accent: #6c8aff;
+    --green: #4ade80;
+    --red: #f87171;
+    --orange: #fb923c;
+    --blue: #60a5fa;
+    --purple: #a78bfa;
+    --yellow: #fbbf24;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    padding: 12px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+header h1 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+header .chapter {
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+.main-area {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+/* -- Canvas area -- */
+.canvas-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* -- Side panel -- */
+.side-panel {
+    width: 300px;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.side-panel h2 {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.node-states {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.node-state-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.node-state-card .node-name {
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.node-state-card .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.node-state-card pre {
+    font-size: 11px;
+    color: var(--text-dim);
+    white-space: pre-wrap;
+    word-break: break-all;
+    line-height: 1.5;
+}
+
+/* -- Event log -- */
+.event-log {
+    height: 200px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.event-log-entries {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 8px;
+    font-size: 11px;
+}
+
+.event-entry {
+    padding: 2px 4px;
+    border-radius: 3px;
+    display: flex;
+    gap: 8px;
+    line-height: 1.6;
+}
+
+.event-entry:hover {
+    background: rgba(108, 138, 255, 0.08);
+}
+
+.event-entry .time {
+    color: var(--text-dim);
+    min-width: 48px;
+}
+
+.event-entry .type {
+    font-weight: 600;
+    min-width: 80px;
+}
+
+.event-entry.send .type { color: var(--blue); }
+.event-entry.receive .type { color: var(--green); }
+.event-entry.drop_random .type,
+.event-entry.drop_partition .type { color: var(--red); }
+.event-entry.crash .type { color: var(--red); }
+.event-entry.recover .type { color: var(--green); }
+.event-entry.state_change .type { color: var(--yellow); }
+.event-entry.partition .type,
+.event-entry.isolate .type { color: var(--orange); }
+.event-entry.heal .type,
+.event-entry.reconnect .type { color: var(--green); }
+
+/* -- Controls -- */
+.controls {
+    padding: 10px 20px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.controls button {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.controls button:hover {
+    background: var(--border);
+    border-color: var(--accent);
+}
+
+.controls button.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.controls .slider-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+.controls input[type="range"] {
+    width: 120px;
+    accent-color: var(--accent);
+}
+
+.controls .event-counter {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+/* -- Load overlay -- */
+.load-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 17, 23, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.load-overlay.hidden { display: none; }
+
+.load-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+    text-align: center;
+    max-width: 400px;
+}
+
+.load-box h2 { margin-bottom: 12px; font-size: 16px; }
+.load-box p { color: var(--text-dim); font-size: 13px; margin-bottom: 16px; }
+.load-box input[type="file"] { margin-bottom: 12px; }
+.load-box button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1 id="title">Distributed Systems Visualization</h1>
+    <span class="chapter" id="chapter"></span>
+</header>
+
+<div class="main-area">
+    <div class="canvas-container">
+        <canvas id="canvas"></canvas>
+    </div>
+    <div class="side-panel">
+        <h2>Node State</h2>
+        <div class="node-states" id="nodeStates"></div>
+        <div class="event-log">
+            <h2>Event Log</h2>
+            <div class="event-log-entries" id="eventLog"></div>
+        </div>
+    </div>
+</div>
+
+<div class="controls">
+    <button id="btnReset" title="Reset">Reset</button>
+    <button id="btnStepBack" title="Step back">Step Back</button>
+    <button id="btnPlay" title="Play/Pause">Play</button>
+    <button id="btnStep" title="Step forward">Step</button>
+    <div class="slider-group">
+        <label for="speed">Speed:</label>
+        <input type="range" id="speed" min="0.1" max="5" step="0.1" value="1">
+        <span id="speedVal">1.0x</span>
+    </div>
+    <span class="event-counter" id="eventCounter">0 / 0</span>
+</div>
+
+<div class="load-overlay" id="loadOverlay">
+    <div class="load-box">
+        <h2>Load Simulation Trace</h2>
+        <p>Choose a scenario or load a trace file.</p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+            <button onclick="loadScenario('unreliable')">Unreliable Network</button>
+            <button onclick="loadScenario('clock_skew')">Clock Skew</button>
+            <button onclick="loadScenario('crash')">Process Crash</button>
+        </div>
+        <p style="font-size:11px;color:var(--text-dim)">Or load a trace.json from a simulation run:</p>
+        <input type="file" id="fileInput" accept=".json">
+    </div>
+</div>
+
+<script>
+// ============================================================
+// Visualization Engine
+// ============================================================
+
+const COLORS = {
+    healthy: '#4ade80',
+    crashed: '#f87171',
+    partitioned: '#fb923c',
+    leader: '#60a5fa',
+    follower: '#4ade80',
+    candidate: '#fbbf24',
+    default: '#6c8aff',
+};
+
+const MSG_COLORS = {
+    write: '#60a5fa',
+    read: '#4ade80',
+    ack: '#a78bfa',
+    replicate: '#fbbf24',
+    vote_request: '#fb923c',
+    vote_response: '#4ade80',
+    append_entries: '#60a5fa',
+    heartbeat: '#8b8fa3',
+    default: '#6c8aff',
+};
+
+class VisEngine {
+    constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.dpr = window.devicePixelRatio || 1;
+        this.trace = null;
+        this.nodes = [];
+        this.nodePositions = {};
+        this.nodeStatus = {};
+        this.nodeState = {};
+        this.currentIndex = 0;
+        this.playing = false;
+        this.speed = 1.0;
+        this.messages = []; // in-flight animated messages
+        this.animFrame = null;
+        this.lastTime = 0;
+
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+    }
+
+    resize() {
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        this.canvas.width = rect.width * this.dpr;
+        this.canvas.height = rect.height * this.dpr;
+        this.canvas.style.width = rect.width + 'px';
+        this.canvas.style.height = rect.height + 'px';
+        this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+        this.width = rect.width;
+        this.height = rect.height;
+        if (this.trace) this.layoutNodes();
+        this.draw();
+    }
+
+    loadTrace(trace) {
+        this.trace = trace;
+        this.nodes = trace.nodes || [];
+        this.currentIndex = 0;
+        this.messages = [];
+        this.nodeStatus = {};
+        this.nodeState = {};
+        for (const nid of this.nodes) {
+            this.nodeStatus[nid] = 'healthy';
+            this.nodeState[nid] = {};
+        }
+        this.layoutNodes();
+        this.updateUI();
+        this.draw();
+
+        document.getElementById('title').textContent = trace.title || 'Distributed Systems Visualization';
+        document.getElementById('chapter').textContent = trace.chapter || '';
+    }
+
+    layoutNodes() {
+        const cx = this.width / 2;
+        const cy = this.height / 2;
+        const radius = Math.min(this.width, this.height) * 0.32;
+        const n = this.nodes.length;
+
+        this.nodePositions = {};
+        for (let i = 0; i < n; i++) {
+            const angle = (2 * Math.PI * i / n) - Math.PI / 2;
+            this.nodePositions[this.nodes[i]] = {
+                x: cx + radius * Math.cos(angle),
+                y: cy + radius * Math.sin(angle),
+            };
+        }
+    }
+
+    // -- Event processing --
+
+    applyEvent(event) {
+        const { event_type, node_id, details } = event;
+
+        switch (event_type) {
+            case 'send':
+                if (details.dst && this.nodePositions[node_id] && this.nodePositions[details.dst]) {
+                    this.messages.push({
+                        from: node_id,
+                        to: details.dst,
+                        label: details.msg_type || '',
+                        progress: 0,
+                        color: MSG_COLORS[details.msg_type] || MSG_COLORS.default,
+                    });
+                }
+                break;
+            case 'receive':
+                // remove matching in-flight message
+                const idx = this.messages.findIndex(
+                    m => m.to === node_id && m.from === (details.src || '')
+                );
+                if (idx >= 0) this.messages.splice(idx, 1);
+                break;
+            case 'drop_random':
+            case 'drop_partition':
+                const dropIdx = this.messages.findIndex(
+                    m => m.from === node_id && m.to === (details.dst || '')
+                );
+                if (dropIdx >= 0) {
+                    this.messages[dropIdx].dropped = true;
+                }
+                break;
+            case 'crash':
+                this.nodeStatus[node_id] = 'crashed';
+                break;
+            case 'recover':
+            case 'start':
+                this.nodeStatus[node_id] = 'healthy';
+                break;
+            case 'partition':
+            case 'isolate':
+                this.nodeStatus[node_id] = 'partitioned';
+                if (details.peer) this.nodeStatus[details.peer] = 'partitioned';
+                break;
+            case 'heal':
+            case 'reconnect':
+                this.nodeStatus[node_id] = 'healthy';
+                if (details.peer) this.nodeStatus[details.peer] = 'healthy';
+                break;
+            case 'state_change':
+                if (!this.nodeState[node_id]) this.nodeState[node_id] = {};
+                if (details.key !== undefined) {
+                    this.nodeState[node_id][details.key] = details.value;
+                }
+                if (details.state) {
+                    this.nodeState[node_id] = { ...this.nodeState[node_id], ...details.state };
+                }
+                break;
+            case 'role_change':
+                if (details.role === 'leader') {
+                    this.nodeStatus[node_id] = 'leader';
+                } else if (details.role === 'candidate') {
+                    this.nodeStatus[node_id] = 'candidate';
+                } else {
+                    this.nodeStatus[node_id] = 'follower';
+                }
+                break;
+        }
+    }
+
+    step(direction = 1) {
+        const events = this.trace?.timeline || [];
+        if (direction > 0 && this.currentIndex < events.length) {
+            this.applyEvent(events[this.currentIndex]);
+            this.currentIndex++;
+        } else if (direction < 0 && this.currentIndex > 0) {
+            // reset and replay to currentIndex - 1
+            this.currentIndex = Math.max(0, this.currentIndex - 1);
+            this.replayTo(this.currentIndex);
+        }
+        this.updateUI();
+        this.draw();
+    }
+
+    replayTo(index) {
+        const events = this.trace?.timeline || [];
+        // reset state
+        this.messages = [];
+        for (const nid of this.nodes) {
+            this.nodeStatus[nid] = 'healthy';
+            this.nodeState[nid] = {};
+        }
+        for (let i = 0; i < index; i++) {
+            this.applyEvent(events[i]);
+        }
+    }
+
+    reset() {
+        this.currentIndex = 0;
+        this.playing = false;
+        this.messages = [];
+        for (const nid of this.nodes) {
+            this.nodeStatus[nid] = 'healthy';
+            this.nodeState[nid] = {};
+        }
+        document.getElementById('btnPlay').textContent = 'Play';
+        document.getElementById('btnPlay').classList.remove('active');
+        this.updateUI();
+        this.draw();
+    }
+
+    togglePlay() {
+        this.playing = !this.playing;
+        const btn = document.getElementById('btnPlay');
+        btn.textContent = this.playing ? 'Pause' : 'Play';
+        btn.classList.toggle('active', this.playing);
+        if (this.playing) {
+            this.lastTime = performance.now();
+            this.animate();
+        }
+    }
+
+    animate() {
+        if (!this.playing) return;
+
+        const now = performance.now();
+        const dt = (now - this.lastTime) / 1000;
+        this.lastTime = now;
+
+        // advance messages
+        for (const msg of this.messages) {
+            msg.progress = Math.min(1, msg.progress + dt * 2 * this.speed);
+        }
+        // remove completed messages
+        this.messages = this.messages.filter(m => m.progress < 1 && !m.dropped);
+
+        // step through events based on speed
+        const events = this.trace?.timeline || [];
+        if (this.currentIndex < events.length) {
+            this.applyEvent(events[this.currentIndex]);
+            this.currentIndex++;
+            this.updateUI();
+        } else {
+            this.playing = false;
+            document.getElementById('btnPlay').textContent = 'Play';
+            document.getElementById('btnPlay').classList.remove('active');
+        }
+
+        this.draw();
+        this.animFrame = requestAnimationFrame(() => this.animate());
+    }
+
+    // -- Drawing --
+
+    draw() {
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, this.width, this.height);
+
+        // draw connections (dim lines between all nodes)
+        ctx.strokeStyle = 'rgba(42, 45, 58, 0.6)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < this.nodes.length; i++) {
+            for (let j = i + 1; j < this.nodes.length; j++) {
+                const a = this.nodePositions[this.nodes[i]];
+                const b = this.nodePositions[this.nodes[j]];
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+            }
+        }
+
+        // draw in-flight messages
+        for (const msg of this.messages) {
+            const from = this.nodePositions[msg.from];
+            const to = this.nodePositions[msg.to];
+            if (!from || !to) continue;
+
+            const x = from.x + (to.x - from.x) * msg.progress;
+            const y = from.y + (to.y - from.y) * msg.progress;
+
+            // trail
+            ctx.strokeStyle = msg.dropped ? '#f8717180' : msg.color + '40';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(from.x, from.y);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+
+            // dot
+            ctx.fillStyle = msg.dropped ? '#f87171' : msg.color;
+            ctx.beginPath();
+            ctx.arc(x, y, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // label
+            if (msg.label) {
+                ctx.font = '10px monospace';
+                ctx.fillStyle = msg.color;
+                ctx.fillText(msg.label, x + 8, y - 8);
+            }
+
+            // X for dropped
+            if (msg.dropped) {
+                ctx.strokeStyle = '#f87171';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(x - 6, y - 6);
+                ctx.lineTo(x + 6, y + 6);
+                ctx.moveTo(x + 6, y - 6);
+                ctx.lineTo(x - 6, y + 6);
+                ctx.stroke();
+            }
+        }
+
+        // draw nodes
+        for (const nid of this.nodes) {
+            const pos = this.nodePositions[nid];
+            const status = this.nodeStatus[nid] || 'healthy';
+            const color = COLORS[status] || COLORS.default;
+            const radius = 28;
+
+            // glow
+            ctx.shadowColor = color;
+            ctx.shadowBlur = status === 'leader' ? 20 : 10;
+
+            // circle
+            ctx.fillStyle = color + '20';
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.shadowBlur = 0;
+
+            // label
+            ctx.font = '12px monospace';
+            ctx.fillStyle = color;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(nid, pos.x, pos.y);
+
+            // status badge
+            ctx.font = '9px monospace';
+            ctx.fillStyle = COLORS[status] || '#8b8fa3';
+            ctx.fillText(status, pos.x, pos.y + radius + 14);
+        }
+    }
+
+    // -- UI updates --
+
+    updateUI() {
+        // node state cards
+        const container = document.getElementById('nodeStates');
+        container.innerHTML = '';
+        for (const nid of this.nodes) {
+            const status = this.nodeStatus[nid] || 'healthy';
+            const color = COLORS[status] || COLORS.default;
+            const state = this.nodeState[nid] || {};
+
+            const card = document.createElement('div');
+            card.className = 'node-state-card';
+            card.innerHTML = `
+                <div class="node-name">
+                    <span class="status-dot" style="background:${color}"></span>
+                    ${nid} <span style="color:var(--text-dim);font-weight:normal">(${status})</span>
+                </div>
+                <pre>${Object.keys(state).length > 0 ? JSON.stringify(state, null, 2) : '(empty)'}</pre>
+            `;
+            container.appendChild(card);
+        }
+
+        // event log
+        const logEl = document.getElementById('eventLog');
+        const events = this.trace?.timeline || [];
+        // show last N events up to currentIndex
+        const start = Math.max(0, this.currentIndex - 50);
+        let html = '';
+        for (let i = start; i < this.currentIndex; i++) {
+            const e = events[i];
+            const time = (e.time || 0).toFixed(3);
+            const details = e.details || {};
+            let info = '';
+            if (details.dst) info += ` -> ${details.dst}`;
+            if (details.src) info += ` <- ${details.src}`;
+            if (details.msg_type) info += ` [${details.msg_type}]`;
+            if (details.key) info += ` ${details.key}=${JSON.stringify(details.value)}`;
+            html += `<div class="event-entry ${e.event_type}">
+                <span class="time">${time}</span>
+                <span class="type">${e.event_type}</span>
+                <span>${e.node_id}${info}</span>
+            </div>`;
+        }
+        logEl.innerHTML = html;
+        logEl.scrollTop = logEl.scrollHeight;
+
+        // counter
+        document.getElementById('eventCounter').textContent =
+            `${this.currentIndex} / ${events.length}`;
+    }
+}
+
+// ============================================================
+// Demo trace for testing
+// ============================================================
+
+const SCENARIOS = {
+    'unreliable': {
+        nodes: ['mumbai', 'singapore', 'frankfurt'],
+        chapter: 'ch00',
+        title: 'Unreliable Network — Messages Lost & Delayed',
+        timeline: [
+            { time: 0.0, event_type: 'start', node_id: 'mumbai', details: {} },
+            { time: 0.0, event_type: 'start', node_id: 'singapore', details: {} },
+            { time: 0.0, event_type: 'start', node_id: 'frankfurt', details: {} },
+            { time: 0.1, event_type: 'state_change', node_id: 'mumbai', details: { key: 'order_42', value: 'Butter Chicken for Raj' } },
+            { time: 0.2, event_type: 'send', node_id: 'mumbai', details: { dst: 'singapore', msg_type: 'write_order' } },
+            { time: 0.25, event_type: 'send', node_id: 'mumbai', details: { dst: 'frankfurt', msg_type: 'write_order' } },
+            { time: 0.4, event_type: 'receive', node_id: 'singapore', details: { src: 'mumbai', msg_type: 'write_order' } },
+            { time: 0.4, event_type: 'state_change', node_id: 'singapore', details: { key: 'order_42', value: 'Butter Chicken for Raj' } },
+            { time: 0.5, event_type: 'drop_random', node_id: 'mumbai', details: { dst: 'frankfurt', msg_type: 'write_order' } },
+            { time: 0.7, event_type: 'state_change', node_id: 'mumbai', details: { key: 'order_43', value: 'Laksa for Mei' } },
+            { time: 0.8, event_type: 'send', node_id: 'mumbai', details: { dst: 'singapore', msg_type: 'write_order' } },
+            { time: 0.85, event_type: 'send', node_id: 'mumbai', details: { dst: 'frankfurt', msg_type: 'write_order' } },
+            { time: 1.0, event_type: 'drop_random', node_id: 'mumbai', details: { dst: 'singapore', msg_type: 'write_order' } },
+            { time: 1.1, event_type: 'receive', node_id: 'frankfurt', details: { src: 'mumbai', msg_type: 'write_order' } },
+            { time: 1.1, event_type: 'state_change', node_id: 'frankfurt', details: { key: 'order_43', value: 'Laksa for Mei' } },
+        ]
+    },
+    'clock_skew': {
+        nodes: ['mumbai', 'singapore', 'frankfurt'],
+        chapter: 'ch00',
+        title: 'Clock Skew — Whose Timestamp Do You Trust?',
+        timeline: [
+            { time: 0.0, event_type: 'start', node_id: 'mumbai', details: {} },
+            { time: 0.0, event_type: 'start', node_id: 'singapore', details: {} },
+            { time: 0.0, event_type: 'start', node_id: 'frankfurt', details: {} },
+            { time: 0.1, event_type: 'state_change', node_id: 'mumbai', details: { key: 'clock_offset', value: '+12ms ahead' } },
+            { time: 0.1, event_type: 'state_change', node_id: 'singapore', details: { key: 'clock_offset', value: '-8ms behind' } },
+            { time: 0.1, event_type: 'state_change', node_id: 'frankfurt', details: { key: 'clock_offset', value: '+3ms ahead' } },
+            { time: 0.3, event_type: 'state_change', node_id: 'mumbai', details: { key: 'address', value: '123 Marine Drive (ts=312ms)' } },
+            { time: 0.31, event_type: 'state_change', node_id: 'singapore', details: { key: 'address', value: '456 Orchard Road (ts=292ms)' } },
+            { time: 0.5, event_type: 'send', node_id: 'mumbai', details: { dst: 'frankfurt', msg_type: 'write' } },
+            { time: 0.5, event_type: 'send', node_id: 'singapore', details: { dst: 'frankfurt', msg_type: 'write' } },
+            { time: 0.7, event_type: 'receive', node_id: 'frankfurt', details: { src: 'singapore', msg_type: 'write' } },
+            { time: 0.7, event_type: 'state_change', node_id: 'frankfurt', details: { key: 'address', value: '456 Orchard Road (ts=292ms)' } },
+            { time: 0.75, event_type: 'receive', node_id: 'frankfurt', details: { src: 'mumbai', msg_type: 'write' } },
+            { time: 0.75, event_type: 'state_change', node_id: 'frankfurt', details: { key: 'address', value: 'LWW: 123 Marine Drive WINS (ts=312ms > 292ms)' } },
+        ]
+    },
+    'crash': {
+        nodes: ['mumbai', 'singapore', 'frankfurt'],
+        chapter: 'ch00',
+        title: 'Process Crash — Partial Replication',
+        timeline: [
+            { time: 0.0, event_type: 'start', node_id: 'mumbai', details: {} },
+            { time: 0.0, event_type: 'start', node_id: 'singapore', details: {} },
+            { time: 0.0, event_type: 'start', node_id: 'frankfurt', details: {} },
+            { time: 0.1, event_type: 'state_change', node_id: 'mumbai', details: { key: 'order_100', value: 'accepted' } },
+            { time: 0.2, event_type: 'send', node_id: 'mumbai', details: { dst: 'singapore', msg_type: 'replicate_order' } },
+            { time: 0.25, event_type: 'send', node_id: 'mumbai', details: { dst: 'frankfurt', msg_type: 'replicate_order' } },
+            { time: 0.4, event_type: 'receive', node_id: 'singapore', details: { src: 'mumbai', msg_type: 'replicate_order' } },
+            { time: 0.4, event_type: 'state_change', node_id: 'singapore', details: { key: 'order_100', value: 'replicated' } },
+            { time: 0.45, event_type: 'receive', node_id: 'frankfurt', details: { src: 'mumbai', msg_type: 'replicate_order' } },
+            { time: 0.45, event_type: 'state_change', node_id: 'frankfurt', details: { key: 'order_100', value: 'replicated' } },
+            { time: 0.6, event_type: 'state_change', node_id: 'mumbai', details: { key: 'order_101', value: 'accepted' } },
+            { time: 0.7, event_type: 'send', node_id: 'mumbai', details: { dst: 'singapore', msg_type: 'replicate_order' } },
+            { time: 0.8, event_type: 'receive', node_id: 'singapore', details: { src: 'mumbai', msg_type: 'replicate_order' } },
+            { time: 0.8, event_type: 'state_change', node_id: 'singapore', details: { key: 'order_101', value: 'replicated' } },
+            { time: 0.85, event_type: 'crash', node_id: 'mumbai', details: {} },
+            { time: 1.0, event_type: 'state_change', node_id: 'singapore', details: { key: 'status', value: 'has order 101' } },
+            { time: 1.0, event_type: 'state_change', node_id: 'frankfurt', details: { key: 'status', value: 'MISSING order 101!' } },
+        ]
+    }
+};
+
+function makeDemoTrace() {
+    return SCENARIOS['unreliable'];
+}
+
+// ============================================================
+// Initialization
+// ============================================================
+
+const canvas = document.getElementById('canvas');
+const engine = new VisEngine(canvas);
+
+// controls
+document.getElementById('btnPlay').addEventListener('click', () => engine.togglePlay());
+document.getElementById('btnStep').addEventListener('click', () => engine.step(1));
+document.getElementById('btnStepBack').addEventListener('click', () => engine.step(-1));
+document.getElementById('btnReset').addEventListener('click', () => engine.reset());
+
+const speedSlider = document.getElementById('speed');
+speedSlider.addEventListener('input', () => {
+    engine.speed = parseFloat(speedSlider.value);
+    document.getElementById('speedVal').textContent = engine.speed.toFixed(1) + 'x';
+});
+
+// file loading
+document.getElementById('fileInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const trace = JSON.parse(ev.target.result);
+            engine.loadTrace(trace);
+            document.getElementById('loadOverlay').classList.add('hidden');
+        };
+        reader.readAsText(file);
+    }
+});
+
+function loadScenario(name) {
+    engine.loadTrace(SCENARIOS[name]);
+    document.getElementById('loadOverlay').classList.add('hidden');
+}
+
+// try to auto-load trace.json from same directory
+fetch('trace_unreliable_network.json')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(trace => {
+        engine.loadTrace(trace);
+        document.getElementById('loadOverlay').classList.add('hidden');
+    })
+    .catch(() => {
+        // show load overlay — user picks a scenario
+    });
+</script>
+</body>
+</html>

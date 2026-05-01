@@ -1,0 +1,313 @@
+{
+  "nodes": [
+    "mumbai",
+    "singapore",
+    "frankfurt"
+  ],
+  "chapter": "ch00",
+  "title": "Process Crash During Replication",
+  "timeline": [
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "mumbai",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "singapore",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "frankfurt",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "order_100",
+        "value": "accepted"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "singapore",
+        "msg_type": "replicate_order",
+        "msg_id": 0,
+        "payload": {
+          "order_id": 100,
+          "customer": "Raj",
+          "item": "Butter Chicken"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "singapore",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "replicate_order",
+        "msg_id": 0,
+        "payload": {
+          "order_id": 100,
+          "customer": "Raj",
+          "item": "Butter Chicken"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "order_100",
+        "value": "received"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "singapore",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "ack_order",
+        "msg_id": 1,
+        "payload": {
+          "order_id": 100
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "frankfurt",
+        "msg_type": "replicate_order",
+        "msg_id": 2,
+        "payload": {
+          "order_id": 100,
+          "customer": "Raj",
+          "item": "Butter Chicken"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "singapore",
+        "msg_type": "ack_order",
+        "msg_id": 1,
+        "payload": {
+          "order_id": 100
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "frankfurt",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "replicate_order",
+        "msg_id": 2,
+        "payload": {
+          "order_id": 100,
+          "customer": "Raj",
+          "item": "Butter Chicken"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "frankfurt",
+      "details": {
+        "key": "order_100",
+        "value": "received"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "frankfurt",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "ack_order",
+        "msg_id": 3,
+        "payload": {
+          "order_id": 100
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "frankfurt",
+        "msg_type": "ack_order",
+        "msg_id": 3,
+        "payload": {
+          "order_id": 100
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "order_101",
+        "value": "accepted"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "singapore",
+        "msg_type": "replicate_order",
+        "msg_id": 4,
+        "payload": {
+          "order_id": 101,
+          "customer": "Mei",
+          "item": "Laksa"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "singapore",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "replicate_order",
+        "msg_id": 4,
+        "payload": {
+          "order_id": 101,
+          "customer": "Mei",
+          "item": "Laksa"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "order_101",
+        "value": "received"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "singapore",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "ack_order",
+        "msg_id": 5,
+        "payload": {
+          "order_id": 101
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "frankfurt",
+        "msg_type": "replicate_order",
+        "msg_id": 6,
+        "payload": {
+          "order_id": 101,
+          "customer": "Mei",
+          "item": "Laksa"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "singapore",
+        "msg_type": "ack_order",
+        "msg_id": 5,
+        "payload": {
+          "order_id": 101
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "frankfurt",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "replicate_order",
+        "msg_id": 6,
+        "payload": {
+          "order_id": 101,
+          "customer": "Mei",
+          "item": "Laksa"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "frankfurt",
+      "details": {
+        "key": "order_101",
+        "value": "received"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "frankfurt",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "ack_order",
+        "msg_id": 7,
+        "payload": {
+          "order_id": 101
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "frankfurt",
+        "msg_type": "ack_order",
+        "msg_id": 7,
+        "payload": {
+          "order_id": 101
+        }
+      }
+    },
+    {
+      "time": 0.9,
+      "event_type": "crash",
+      "node_id": "mumbai",
+      "details": {}
+    }
+  ]
+}

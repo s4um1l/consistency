@@ -1,0 +1,385 @@
+{
+  "nodes": [
+    "mumbai",
+    "singapore",
+    "frankfurt"
+  ],
+  "chapter": "ch00",
+  "title": "Unreliable Network",
+  "timeline": [
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "mumbai",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "singapore",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "frankfurt",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "order_42",
+        "value": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "singapore",
+        "msg_type": "write_order",
+        "msg_id": 0,
+        "payload": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "frankfurt",
+        "msg_type": "write_order",
+        "msg_id": 1,
+        "payload": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "singapore",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "write_order",
+        "msg_id": 0,
+        "payload": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "order_42",
+        "value": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "singapore",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "write_order",
+        "msg_id": 2,
+        "payload": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "singapore",
+      "details": {
+        "dst": "frankfurt",
+        "msg_type": "write_order",
+        "msg_id": 3,
+        "payload": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "frankfurt",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "write_order",
+        "msg_id": 1,
+        "payload": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "frankfurt",
+      "details": {
+        "key": "order_42",
+        "value": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "frankfurt",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "write_order",
+        "msg_id": 4,
+        "payload": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "frankfurt",
+      "details": {
+        "dst": "singapore",
+        "msg_type": "write_order",
+        "msg_id": 5,
+        "payload": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "frankfurt",
+      "details": {
+        "src": "singapore",
+        "msg_type": "write_order",
+        "msg_id": 3,
+        "payload": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "frankfurt",
+      "details": {
+        "key": "order_42",
+        "value": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "frankfurt",
+        "msg_type": "write_order",
+        "msg_id": 4,
+        "payload": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "order_42",
+        "value": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "singapore",
+        "msg_type": "write_order",
+        "msg_id": 2,
+        "payload": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "order_42",
+        "value": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "singapore",
+      "details": {
+        "src": "frankfurt",
+        "msg_type": "write_order",
+        "msg_id": 5,
+        "payload": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "order_42",
+        "value": {
+          "order_id": 42,
+          "customer": "Raj",
+          "item": "Butter Chicken",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "order_43",
+        "value": {
+          "order_id": 43,
+          "customer": "Mei",
+          "item": "Laksa",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "singapore",
+        "msg_type": "write_order",
+        "msg_id": 6,
+        "payload": {
+          "order_id": 43,
+          "customer": "Mei",
+          "item": "Laksa",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "frankfurt",
+        "msg_type": "write_order",
+        "msg_id": 7,
+        "payload": {
+          "order_id": 43,
+          "customer": "Mei",
+          "item": "Laksa",
+          "origin": "mumbai"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_random",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "singapore",
+        "msg_type": "write_order",
+        "msg_id": 6
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_random",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "frankfurt",
+        "msg_type": "write_order",
+        "msg_id": 7
+      }
+    }
+  ]
+}
