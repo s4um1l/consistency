@@ -1,0 +1,1418 @@
+{
+  "nodes": [
+    "coordinator",
+    "svc-order",
+    "svc-payment",
+    "svc-driver"
+  ],
+  "chapter": "ch09",
+  "title": "Two-Phase Commit",
+  "timeline": [
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "coordinator",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "svc-order",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "svc-payment",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "svc-driver",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "coordinator",
+      "details": {
+        "key": "txn_state",
+        "value": "PREPARING"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "coordinator",
+      "details": {
+        "key": "txn_id",
+        "value": "txn-001"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_prepare_start",
+      "node_id": "coordinator",
+      "details": {
+        "txn_id": "txn-001",
+        "operation": "place_order(id=42, item='Butter Chicken')"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "coordinator",
+      "details": {
+        "dst": "svc-order",
+        "msg_type": "prepare",
+        "msg_id": 0,
+        "payload": {
+          "txn_id": "txn-001",
+          "operation": "place_order(id=42, item='Butter Chicken')"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "coordinator",
+      "details": {
+        "dst": "svc-payment",
+        "msg_type": "prepare",
+        "msg_id": 1,
+        "payload": {
+          "txn_id": "txn-001",
+          "operation": "place_order(id=42, item='Butter Chicken')"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "coordinator",
+      "details": {
+        "dst": "svc-driver",
+        "msg_type": "prepare",
+        "msg_id": 2,
+        "payload": {
+          "txn_id": "txn-001",
+          "operation": "place_order(id=42, item='Butter Chicken')"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-payment",
+      "details": {
+        "src": "coordinator",
+        "msg_type": "prepare",
+        "msg_id": 1,
+        "payload": {
+          "txn_id": "txn-001",
+          "operation": "place_order(id=42, item='Butter Chicken')"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-payment",
+      "details": {
+        "key": "txn_state",
+        "value": "PREPARED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-payment",
+      "details": {
+        "key": "txn_id",
+        "value": "txn-001"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-payment",
+      "details": {
+        "key": "operation",
+        "value": "place_order(id=42, item='Butter Chicken')"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_vote_sent",
+      "node_id": "svc-payment",
+      "details": {
+        "vote": "YES",
+        "txn_id": "txn-001"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-payment",
+      "details": {
+        "dst": "coordinator",
+        "msg_type": "vote",
+        "msg_id": 3,
+        "payload": {
+          "txn_id": "txn-001",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-driver",
+      "details": {
+        "src": "coordinator",
+        "msg_type": "prepare",
+        "msg_id": 2,
+        "payload": {
+          "txn_id": "txn-001",
+          "operation": "place_order(id=42, item='Butter Chicken')"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-driver",
+      "details": {
+        "key": "txn_state",
+        "value": "PREPARED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-driver",
+      "details": {
+        "key": "txn_id",
+        "value": "txn-001"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-driver",
+      "details": {
+        "key": "operation",
+        "value": "place_order(id=42, item='Butter Chicken')"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_vote_sent",
+      "node_id": "svc-driver",
+      "details": {
+        "vote": "YES",
+        "txn_id": "txn-001"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-driver",
+      "details": {
+        "dst": "coordinator",
+        "msg_type": "vote",
+        "msg_id": 4,
+        "payload": {
+          "txn_id": "txn-001",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-order",
+      "details": {
+        "src": "coordinator",
+        "msg_type": "prepare",
+        "msg_id": 0,
+        "payload": {
+          "txn_id": "txn-001",
+          "operation": "place_order(id=42, item='Butter Chicken')"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-order",
+      "details": {
+        "key": "txn_state",
+        "value": "PREPARED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-order",
+      "details": {
+        "key": "txn_id",
+        "value": "txn-001"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-order",
+      "details": {
+        "key": "operation",
+        "value": "place_order(id=42, item='Butter Chicken')"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_vote_sent",
+      "node_id": "svc-order",
+      "details": {
+        "vote": "YES",
+        "txn_id": "txn-001"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-order",
+      "details": {
+        "dst": "coordinator",
+        "msg_type": "vote",
+        "msg_id": 5,
+        "payload": {
+          "txn_id": "txn-001",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "coordinator",
+      "details": {
+        "src": "svc-payment",
+        "msg_type": "vote",
+        "msg_id": 3,
+        "payload": {
+          "txn_id": "txn-001",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_vote_received",
+      "node_id": "coordinator",
+      "details": {
+        "from_node": "svc-payment",
+        "vote": "YES",
+        "txn_id": "txn-001"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "coordinator",
+      "details": {
+        "src": "svc-driver",
+        "msg_type": "vote",
+        "msg_id": 4,
+        "payload": {
+          "txn_id": "txn-001",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_vote_received",
+      "node_id": "coordinator",
+      "details": {
+        "from_node": "svc-driver",
+        "vote": "YES",
+        "txn_id": "txn-001"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "coordinator",
+      "details": {
+        "src": "svc-order",
+        "msg_type": "vote",
+        "msg_id": 5,
+        "payload": {
+          "txn_id": "txn-001",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_vote_received",
+      "node_id": "coordinator",
+      "details": {
+        "from_node": "svc-order",
+        "vote": "YES",
+        "txn_id": "txn-001"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "coordinator",
+      "details": {
+        "key": "txn_state",
+        "value": "COMMITTED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_commit",
+      "node_id": "coordinator",
+      "details": {
+        "txn_id": "txn-001",
+        "votes": {
+          "svc-payment": true,
+          "svc-driver": true,
+          "svc-order": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "coordinator",
+      "details": {
+        "dst": "svc-order",
+        "msg_type": "commit",
+        "msg_id": 6,
+        "payload": {
+          "txn_id": "txn-001"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "coordinator",
+      "details": {
+        "dst": "svc-payment",
+        "msg_type": "commit",
+        "msg_id": 7,
+        "payload": {
+          "txn_id": "txn-001"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "coordinator",
+      "details": {
+        "dst": "svc-driver",
+        "msg_type": "commit",
+        "msg_id": 8,
+        "payload": {
+          "txn_id": "txn-001"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-payment",
+      "details": {
+        "src": "coordinator",
+        "msg_type": "commit",
+        "msg_id": 7,
+        "payload": {
+          "txn_id": "txn-001"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-payment",
+      "details": {
+        "key": "txn_state",
+        "value": "COMMITTED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_participant_commit",
+      "node_id": "svc-payment",
+      "details": {
+        "txn_id": "txn-001",
+        "operation": "place_order(id=42, item='Butter Chicken')"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-driver",
+      "details": {
+        "src": "coordinator",
+        "msg_type": "commit",
+        "msg_id": 8,
+        "payload": {
+          "txn_id": "txn-001"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-driver",
+      "details": {
+        "key": "txn_state",
+        "value": "COMMITTED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_participant_commit",
+      "node_id": "svc-driver",
+      "details": {
+        "txn_id": "txn-001",
+        "operation": "place_order(id=42, item='Butter Chicken')"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-order",
+      "details": {
+        "src": "coordinator",
+        "msg_type": "commit",
+        "msg_id": 6,
+        "payload": {
+          "txn_id": "txn-001"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-order",
+      "details": {
+        "key": "txn_state",
+        "value": "COMMITTED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_participant_commit",
+      "node_id": "svc-order",
+      "details": {
+        "txn_id": "txn-001",
+        "operation": "place_order(id=42, item='Butter Chicken')"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "coordinator",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "svc-order",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "svc-payment",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "svc-driver",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "coordinator",
+      "details": {
+        "key": "txn_state",
+        "value": "PREPARING"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "coordinator",
+      "details": {
+        "key": "txn_id",
+        "value": "txn-002"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_prepare_start",
+      "node_id": "coordinator",
+      "details": {
+        "txn_id": "txn-002",
+        "operation": "charge_payment(order=42, amount=499)"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "coordinator",
+      "details": {
+        "dst": "svc-order",
+        "msg_type": "prepare",
+        "msg_id": 9,
+        "payload": {
+          "txn_id": "txn-002",
+          "operation": "charge_payment(order=42, amount=499)"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "coordinator",
+      "details": {
+        "dst": "svc-payment",
+        "msg_type": "prepare",
+        "msg_id": 10,
+        "payload": {
+          "txn_id": "txn-002",
+          "operation": "charge_payment(order=42, amount=499)"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "coordinator",
+      "details": {
+        "dst": "svc-driver",
+        "msg_type": "prepare",
+        "msg_id": 11,
+        "payload": {
+          "txn_id": "txn-002",
+          "operation": "charge_payment(order=42, amount=499)"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "crash",
+      "node_id": "coordinator",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-payment",
+      "details": {
+        "src": "coordinator",
+        "msg_type": "prepare",
+        "msg_id": 10,
+        "payload": {
+          "txn_id": "txn-002",
+          "operation": "charge_payment(order=42, amount=499)"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-payment",
+      "details": {
+        "key": "txn_state",
+        "value": "PREPARED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-payment",
+      "details": {
+        "key": "txn_id",
+        "value": "txn-002"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-payment",
+      "details": {
+        "key": "operation",
+        "value": "charge_payment(order=42, amount=499)"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_vote_sent",
+      "node_id": "svc-payment",
+      "details": {
+        "vote": "YES",
+        "txn_id": "txn-002"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-payment",
+      "details": {
+        "dst": "coordinator",
+        "msg_type": "vote",
+        "msg_id": 12,
+        "payload": {
+          "txn_id": "txn-002",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-driver",
+      "details": {
+        "src": "coordinator",
+        "msg_type": "prepare",
+        "msg_id": 11,
+        "payload": {
+          "txn_id": "txn-002",
+          "operation": "charge_payment(order=42, amount=499)"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-driver",
+      "details": {
+        "key": "txn_state",
+        "value": "PREPARED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-driver",
+      "details": {
+        "key": "txn_id",
+        "value": "txn-002"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-driver",
+      "details": {
+        "key": "operation",
+        "value": "charge_payment(order=42, amount=499)"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_vote_sent",
+      "node_id": "svc-driver",
+      "details": {
+        "vote": "YES",
+        "txn_id": "txn-002"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-driver",
+      "details": {
+        "dst": "coordinator",
+        "msg_type": "vote",
+        "msg_id": 13,
+        "payload": {
+          "txn_id": "txn-002",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-order",
+      "details": {
+        "src": "coordinator",
+        "msg_type": "prepare",
+        "msg_id": 9,
+        "payload": {
+          "txn_id": "txn-002",
+          "operation": "charge_payment(order=42, amount=499)"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-order",
+      "details": {
+        "key": "txn_state",
+        "value": "PREPARED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-order",
+      "details": {
+        "key": "txn_id",
+        "value": "txn-002"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-order",
+      "details": {
+        "key": "operation",
+        "value": "charge_payment(order=42, amount=499)"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_vote_sent",
+      "node_id": "svc-order",
+      "details": {
+        "vote": "YES",
+        "txn_id": "txn-002"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-order",
+      "details": {
+        "dst": "coordinator",
+        "msg_type": "vote",
+        "msg_id": 14,
+        "payload": {
+          "txn_id": "txn-002",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "coordinator",
+      "details": {
+        "src": "svc-payment",
+        "msg_type": "vote",
+        "msg_id": 12,
+        "payload": {
+          "txn_id": "txn-002",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "coordinator",
+      "details": {
+        "src": "svc-driver",
+        "msg_type": "vote",
+        "msg_id": 13,
+        "payload": {
+          "txn_id": "txn-002",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "coordinator",
+      "details": {
+        "src": "svc-order",
+        "msg_type": "vote",
+        "msg_id": 14,
+        "payload": {
+          "txn_id": "txn-002",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-payment",
+      "details": {
+        "key": "txn_state",
+        "value": "BLOCKED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_blocked",
+      "node_id": "svc-payment",
+      "details": {
+        "txn_id": "txn-002",
+        "reason": "coordinator_unreachable"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-driver",
+      "details": {
+        "key": "txn_state",
+        "value": "BLOCKED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_blocked",
+      "node_id": "svc-driver",
+      "details": {
+        "txn_id": "txn-002",
+        "reason": "coordinator_unreachable"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-order",
+      "details": {
+        "key": "txn_state",
+        "value": "BLOCKED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_blocked",
+      "node_id": "svc-order",
+      "details": {
+        "txn_id": "txn-002",
+        "reason": "coordinator_unreachable"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "coordinator",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "svc-order",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "svc-payment",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "svc-driver",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "coordinator",
+      "details": {
+        "key": "txn_state",
+        "value": "PREPARING"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "coordinator",
+      "details": {
+        "key": "txn_id",
+        "value": "txn-003"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_prepare_start",
+      "node_id": "coordinator",
+      "details": {
+        "txn_id": "txn-003",
+        "operation": "assign_driver(order=42, driver='Rajesh')"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "coordinator",
+      "details": {
+        "dst": "svc-order",
+        "msg_type": "prepare",
+        "msg_id": 15,
+        "payload": {
+          "txn_id": "txn-003",
+          "operation": "assign_driver(order=42, driver='Rajesh')"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "coordinator",
+      "details": {
+        "dst": "svc-payment",
+        "msg_type": "prepare",
+        "msg_id": 16,
+        "payload": {
+          "txn_id": "txn-003",
+          "operation": "assign_driver(order=42, driver='Rajesh')"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "coordinator",
+      "details": {
+        "dst": "svc-driver",
+        "msg_type": "prepare",
+        "msg_id": 17,
+        "payload": {
+          "txn_id": "txn-003",
+          "operation": "assign_driver(order=42, driver='Rajesh')"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-payment",
+      "details": {
+        "src": "coordinator",
+        "msg_type": "prepare",
+        "msg_id": 16,
+        "payload": {
+          "txn_id": "txn-003",
+          "operation": "assign_driver(order=42, driver='Rajesh')"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-payment",
+      "details": {
+        "key": "txn_state",
+        "value": "PREPARED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-payment",
+      "details": {
+        "key": "txn_id",
+        "value": "txn-003"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-payment",
+      "details": {
+        "key": "operation",
+        "value": "assign_driver(order=42, driver='Rajesh')"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_vote_sent",
+      "node_id": "svc-payment",
+      "details": {
+        "vote": "YES",
+        "txn_id": "txn-003"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-payment",
+      "details": {
+        "dst": "coordinator",
+        "msg_type": "vote",
+        "msg_id": 18,
+        "payload": {
+          "txn_id": "txn-003",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-driver",
+      "details": {
+        "src": "coordinator",
+        "msg_type": "prepare",
+        "msg_id": 17,
+        "payload": {
+          "txn_id": "txn-003",
+          "operation": "assign_driver(order=42, driver='Rajesh')"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-driver",
+      "details": {
+        "key": "txn_state",
+        "value": "ABORTED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-driver",
+      "details": {
+        "key": "txn_id",
+        "value": "txn-003"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-driver",
+      "details": {
+        "key": "operation",
+        "value": "assign_driver(order=42, driver='Rajesh')"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_vote_sent",
+      "node_id": "svc-driver",
+      "details": {
+        "vote": "NO",
+        "txn_id": "txn-003"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-driver",
+      "details": {
+        "dst": "coordinator",
+        "msg_type": "vote",
+        "msg_id": 19,
+        "payload": {
+          "txn_id": "txn-003",
+          "vote": "NO"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-order",
+      "details": {
+        "src": "coordinator",
+        "msg_type": "prepare",
+        "msg_id": 15,
+        "payload": {
+          "txn_id": "txn-003",
+          "operation": "assign_driver(order=42, driver='Rajesh')"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "coordinator",
+      "details": {
+        "src": "svc-payment",
+        "msg_type": "vote",
+        "msg_id": 18,
+        "payload": {
+          "txn_id": "txn-003",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-order",
+      "details": {
+        "key": "txn_state",
+        "value": "PREPARED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-order",
+      "details": {
+        "key": "txn_id",
+        "value": "txn-003"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-order",
+      "details": {
+        "key": "operation",
+        "value": "assign_driver(order=42, driver='Rajesh')"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_vote_sent",
+      "node_id": "svc-order",
+      "details": {
+        "vote": "YES",
+        "txn_id": "txn-003"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-order",
+      "details": {
+        "dst": "coordinator",
+        "msg_type": "vote",
+        "msg_id": 20,
+        "payload": {
+          "txn_id": "txn-003",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_vote_received",
+      "node_id": "coordinator",
+      "details": {
+        "from_node": "svc-payment",
+        "vote": "YES",
+        "txn_id": "txn-003"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "coordinator",
+      "details": {
+        "src": "svc-driver",
+        "msg_type": "vote",
+        "msg_id": 19,
+        "payload": {
+          "txn_id": "txn-003",
+          "vote": "NO"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_vote_received",
+      "node_id": "coordinator",
+      "details": {
+        "from_node": "svc-driver",
+        "vote": "NO",
+        "txn_id": "txn-003"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "coordinator",
+      "details": {
+        "src": "svc-order",
+        "msg_type": "vote",
+        "msg_id": 20,
+        "payload": {
+          "txn_id": "txn-003",
+          "vote": "YES"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_vote_received",
+      "node_id": "coordinator",
+      "details": {
+        "from_node": "svc-order",
+        "vote": "YES",
+        "txn_id": "txn-003"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "coordinator",
+      "details": {
+        "key": "txn_state",
+        "value": "ABORTED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_abort",
+      "node_id": "coordinator",
+      "details": {
+        "txn_id": "txn-003",
+        "votes": {
+          "svc-payment": true,
+          "svc-driver": false,
+          "svc-order": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "coordinator",
+      "details": {
+        "dst": "svc-order",
+        "msg_type": "abort",
+        "msg_id": 21,
+        "payload": {
+          "txn_id": "txn-003"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "coordinator",
+      "details": {
+        "dst": "svc-payment",
+        "msg_type": "abort",
+        "msg_id": 22,
+        "payload": {
+          "txn_id": "txn-003"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "coordinator",
+      "details": {
+        "dst": "svc-driver",
+        "msg_type": "abort",
+        "msg_id": 23,
+        "payload": {
+          "txn_id": "txn-003"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-payment",
+      "details": {
+        "src": "coordinator",
+        "msg_type": "abort",
+        "msg_id": 22,
+        "payload": {
+          "txn_id": "txn-003"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-payment",
+      "details": {
+        "key": "txn_state",
+        "value": "ABORTED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_participant_abort",
+      "node_id": "svc-payment",
+      "details": {
+        "txn_id": "txn-003"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-driver",
+      "details": {
+        "src": "coordinator",
+        "msg_type": "abort",
+        "msg_id": 23,
+        "payload": {
+          "txn_id": "txn-003"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-driver",
+      "details": {
+        "key": "txn_state",
+        "value": "ABORTED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_participant_abort",
+      "node_id": "svc-driver",
+      "details": {
+        "txn_id": "txn-003"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-order",
+      "details": {
+        "src": "coordinator",
+        "msg_type": "abort",
+        "msg_id": 21,
+        "payload": {
+          "txn_id": "txn-003"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-order",
+      "details": {
+        "key": "txn_state",
+        "value": "ABORTED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "2pc_participant_abort",
+      "node_id": "svc-order",
+      "details": {
+        "txn_id": "txn-003"
+      }
+    }
+  ]
+}

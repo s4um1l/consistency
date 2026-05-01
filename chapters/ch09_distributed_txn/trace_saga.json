@@ -1,0 +1,1024 @@
+{
+  "nodes": [
+    "orchestrator",
+    "svc-order",
+    "svc-payment",
+    "svc-driver"
+  ],
+  "chapter": "ch09",
+  "title": "Saga Pattern \u2014 Compensating Transactions",
+  "timeline": [
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "orchestrator",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "svc-order",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "svc-payment",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "svc-driver",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "orchestrator",
+      "details": {
+        "key": "saga_state",
+        "value": "RUNNING"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "orchestrator",
+      "details": {
+        "key": "saga_id",
+        "value": "saga-001"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_start",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-001",
+        "num_steps": 3
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_step_start",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-001",
+        "step": 0,
+        "service": "svc-order",
+        "action": "place_order"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "orchestrator",
+      "details": {
+        "dst": "svc-order",
+        "msg_type": "saga_action",
+        "msg_id": 0,
+        "payload": {
+          "saga_id": "saga-001",
+          "step_index": 0,
+          "action": "place_order",
+          "order_id": "42",
+          "item": "Butter Chicken"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-order",
+      "details": {
+        "src": "orchestrator",
+        "msg_type": "saga_action",
+        "msg_id": 0,
+        "payload": {
+          "saga_id": "saga-001",
+          "step_index": 0,
+          "action": "place_order",
+          "order_id": "42",
+          "item": "Butter Chicken"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-order",
+      "details": {
+        "key": "last_action",
+        "value": "place_order"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "service_action_ok",
+      "node_id": "svc-order",
+      "details": {
+        "action": "place_order",
+        "saga_id": "saga-001"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-order",
+      "details": {
+        "dst": "orchestrator",
+        "msg_type": "saga_action_result",
+        "msg_id": 1,
+        "payload": {
+          "saga_id": "saga-001",
+          "step_index": 0,
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "orchestrator",
+      "details": {
+        "src": "svc-order",
+        "msg_type": "saga_action_result",
+        "msg_id": 1,
+        "payload": {
+          "saga_id": "saga-001",
+          "step_index": 0,
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "orchestrator",
+      "details": {
+        "key": "completed_steps",
+        "value": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_step_success",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-001",
+        "step": 0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_step_start",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-001",
+        "step": 1,
+        "service": "svc-payment",
+        "action": "charge_payment"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "orchestrator",
+      "details": {
+        "dst": "svc-payment",
+        "msg_type": "saga_action",
+        "msg_id": 2,
+        "payload": {
+          "saga_id": "saga-001",
+          "step_index": 1,
+          "action": "charge_payment",
+          "order_id": "42",
+          "amount": 499
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-payment",
+      "details": {
+        "src": "orchestrator",
+        "msg_type": "saga_action",
+        "msg_id": 2,
+        "payload": {
+          "saga_id": "saga-001",
+          "step_index": 1,
+          "action": "charge_payment",
+          "order_id": "42",
+          "amount": 499
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-payment",
+      "details": {
+        "key": "last_action",
+        "value": "charge_payment"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "service_action_ok",
+      "node_id": "svc-payment",
+      "details": {
+        "action": "charge_payment",
+        "saga_id": "saga-001"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-payment",
+      "details": {
+        "dst": "orchestrator",
+        "msg_type": "saga_action_result",
+        "msg_id": 3,
+        "payload": {
+          "saga_id": "saga-001",
+          "step_index": 1,
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "orchestrator",
+      "details": {
+        "src": "svc-payment",
+        "msg_type": "saga_action_result",
+        "msg_id": 3,
+        "payload": {
+          "saga_id": "saga-001",
+          "step_index": 1,
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "orchestrator",
+      "details": {
+        "key": "completed_steps",
+        "value": 2
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_step_success",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-001",
+        "step": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_step_start",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-001",
+        "step": 2,
+        "service": "svc-driver",
+        "action": "assign_driver"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "orchestrator",
+      "details": {
+        "dst": "svc-driver",
+        "msg_type": "saga_action",
+        "msg_id": 4,
+        "payload": {
+          "saga_id": "saga-001",
+          "step_index": 2,
+          "action": "assign_driver",
+          "order_id": "42",
+          "driver": "Rajesh"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-driver",
+      "details": {
+        "src": "orchestrator",
+        "msg_type": "saga_action",
+        "msg_id": 4,
+        "payload": {
+          "saga_id": "saga-001",
+          "step_index": 2,
+          "action": "assign_driver",
+          "order_id": "42",
+          "driver": "Rajesh"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-driver",
+      "details": {
+        "key": "last_action",
+        "value": "assign_driver"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "service_action_ok",
+      "node_id": "svc-driver",
+      "details": {
+        "action": "assign_driver",
+        "saga_id": "saga-001"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-driver",
+      "details": {
+        "dst": "orchestrator",
+        "msg_type": "saga_action_result",
+        "msg_id": 5,
+        "payload": {
+          "saga_id": "saga-001",
+          "step_index": 2,
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "orchestrator",
+      "details": {
+        "src": "svc-driver",
+        "msg_type": "saga_action_result",
+        "msg_id": 5,
+        "payload": {
+          "saga_id": "saga-001",
+          "step_index": 2,
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "orchestrator",
+      "details": {
+        "key": "completed_steps",
+        "value": 3
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_step_success",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-001",
+        "step": 2
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "orchestrator",
+      "details": {
+        "key": "saga_state",
+        "value": "COMPLETED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_completed",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-001"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "orchestrator",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "svc-order",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "svc-payment",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "svc-driver",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "orchestrator",
+      "details": {
+        "key": "saga_state",
+        "value": "RUNNING"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "orchestrator",
+      "details": {
+        "key": "saga_id",
+        "value": "saga-002"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_start",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-002",
+        "num_steps": 3
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_step_start",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-002",
+        "step": 0,
+        "service": "svc-order",
+        "action": "place_order"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "orchestrator",
+      "details": {
+        "dst": "svc-order",
+        "msg_type": "saga_action",
+        "msg_id": 6,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 0,
+          "action": "place_order",
+          "order_id": "42",
+          "item": "Butter Chicken"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-order",
+      "details": {
+        "src": "orchestrator",
+        "msg_type": "saga_action",
+        "msg_id": 6,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 0,
+          "action": "place_order",
+          "order_id": "42",
+          "item": "Butter Chicken"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-order",
+      "details": {
+        "key": "last_action",
+        "value": "place_order"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "service_action_ok",
+      "node_id": "svc-order",
+      "details": {
+        "action": "place_order",
+        "saga_id": "saga-002"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-order",
+      "details": {
+        "dst": "orchestrator",
+        "msg_type": "saga_action_result",
+        "msg_id": 7,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 0,
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "orchestrator",
+      "details": {
+        "src": "svc-order",
+        "msg_type": "saga_action_result",
+        "msg_id": 7,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 0,
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "orchestrator",
+      "details": {
+        "key": "completed_steps",
+        "value": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_step_success",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-002",
+        "step": 0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_step_start",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-002",
+        "step": 1,
+        "service": "svc-payment",
+        "action": "charge_payment"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "orchestrator",
+      "details": {
+        "dst": "svc-payment",
+        "msg_type": "saga_action",
+        "msg_id": 8,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 1,
+          "action": "charge_payment",
+          "order_id": "42",
+          "amount": 499
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-payment",
+      "details": {
+        "src": "orchestrator",
+        "msg_type": "saga_action",
+        "msg_id": 8,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 1,
+          "action": "charge_payment",
+          "order_id": "42",
+          "amount": 499
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-payment",
+      "details": {
+        "key": "last_action",
+        "value": "charge_payment"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "service_action_ok",
+      "node_id": "svc-payment",
+      "details": {
+        "action": "charge_payment",
+        "saga_id": "saga-002"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-payment",
+      "details": {
+        "dst": "orchestrator",
+        "msg_type": "saga_action_result",
+        "msg_id": 9,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 1,
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "orchestrator",
+      "details": {
+        "src": "svc-payment",
+        "msg_type": "saga_action_result",
+        "msg_id": 9,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 1,
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "orchestrator",
+      "details": {
+        "key": "completed_steps",
+        "value": 2
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_step_success",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-002",
+        "step": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_step_start",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-002",
+        "step": 2,
+        "service": "svc-driver",
+        "action": "assign_driver"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "orchestrator",
+      "details": {
+        "dst": "svc-driver",
+        "msg_type": "saga_action",
+        "msg_id": 10,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 2,
+          "action": "assign_driver",
+          "order_id": "42",
+          "driver": "Rajesh"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-driver",
+      "details": {
+        "src": "orchestrator",
+        "msg_type": "saga_action",
+        "msg_id": 10,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 2,
+          "action": "assign_driver",
+          "order_id": "42",
+          "driver": "Rajesh"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "service_action_failed",
+      "node_id": "svc-driver",
+      "details": {
+        "action": "assign_driver",
+        "saga_id": "saga-002"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-driver",
+      "details": {
+        "dst": "orchestrator",
+        "msg_type": "saga_action_result",
+        "msg_id": 11,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 2,
+          "success": false,
+          "reason": "assign_driver failed at svc-driver"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "orchestrator",
+      "details": {
+        "src": "svc-driver",
+        "msg_type": "saga_action_result",
+        "msg_id": 11,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 2,
+          "success": false,
+          "reason": "assign_driver failed at svc-driver"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_step_failed",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-002",
+        "step": 2,
+        "reason": "assign_driver failed at svc-driver"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "orchestrator",
+      "details": {
+        "key": "saga_state",
+        "value": "COMPENSATING"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_compensating",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-002",
+        "steps_to_compensate": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_compensate_step",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-002",
+        "step": 1,
+        "service": "svc-payment",
+        "compensate": "refund_payment"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "orchestrator",
+      "details": {
+        "dst": "svc-payment",
+        "msg_type": "saga_compensate",
+        "msg_id": 12,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 1,
+          "action": "refund_payment",
+          "order_id": "42",
+          "amount": 499
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-payment",
+      "details": {
+        "src": "orchestrator",
+        "msg_type": "saga_compensate",
+        "msg_id": 12,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 1,
+          "action": "refund_payment",
+          "order_id": "42",
+          "amount": 499
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-payment",
+      "details": {
+        "key": "last_compensation",
+        "value": "refund_payment"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "service_compensate_ok",
+      "node_id": "svc-payment",
+      "details": {
+        "action": "refund_payment",
+        "saga_id": "saga-002"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-payment",
+      "details": {
+        "dst": "orchestrator",
+        "msg_type": "saga_compensate_result",
+        "msg_id": 13,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 1,
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "orchestrator",
+      "details": {
+        "src": "svc-payment",
+        "msg_type": "saga_compensate_result",
+        "msg_id": 13,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 1,
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_compensate_done",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-002",
+        "step": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_compensate_step",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-002",
+        "step": 0,
+        "service": "svc-order",
+        "compensate": "cancel_order"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "orchestrator",
+      "details": {
+        "dst": "svc-order",
+        "msg_type": "saga_compensate",
+        "msg_id": 14,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 0,
+          "action": "cancel_order",
+          "order_id": "42",
+          "item": "Butter Chicken"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "svc-order",
+      "details": {
+        "src": "orchestrator",
+        "msg_type": "saga_compensate",
+        "msg_id": 14,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 0,
+          "action": "cancel_order",
+          "order_id": "42",
+          "item": "Butter Chicken"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "svc-order",
+      "details": {
+        "key": "last_compensation",
+        "value": "cancel_order"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "service_compensate_ok",
+      "node_id": "svc-order",
+      "details": {
+        "action": "cancel_order",
+        "saga_id": "saga-002"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "svc-order",
+      "details": {
+        "dst": "orchestrator",
+        "msg_type": "saga_compensate_result",
+        "msg_id": 15,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 0,
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "orchestrator",
+      "details": {
+        "src": "svc-order",
+        "msg_type": "saga_compensate_result",
+        "msg_id": 15,
+        "payload": {
+          "saga_id": "saga-002",
+          "step_index": 0,
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_compensate_done",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-002",
+        "step": 0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "orchestrator",
+      "details": {
+        "key": "saga_state",
+        "value": "COMPENSATED"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "saga_compensated",
+      "node_id": "orchestrator",
+      "details": {
+        "saga_id": "saga-002"
+      }
+    }
+  ]
+}
