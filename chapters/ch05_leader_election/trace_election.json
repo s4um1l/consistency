@@ -1,0 +1,3950 @@
+{
+  "nodes": [
+    "node-0",
+    "node-1",
+    "node-2",
+    "node-3",
+    "node-4"
+  ],
+  "chapter": "ch05",
+  "title": "Bully Election \u2014 Leader Crash",
+  "timeline": [
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-0",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-1",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-2",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-3",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-4",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-4",
+      "details": {
+        "key": "leader",
+        "value": "node-4"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "role_change",
+      "node_id": "node-4",
+      "details": {
+        "role": "leader"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "coordinator",
+        "msg_id": 0,
+        "payload": {
+          "leader_id": "node-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "coordinator",
+        "msg_id": 1,
+        "payload": {
+          "leader_id": "node-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "coordinator",
+        "msg_id": 2,
+        "payload": {
+          "leader_id": "node-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 3,
+        "payload": {
+          "leader_id": "node-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-4",
+        "msg_type": "coordinator",
+        "msg_id": 1,
+        "payload": {
+          "leader_id": "node-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-1",
+      "details": {
+        "key": "leader",
+        "value": "node-4"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "role_change",
+      "node_id": "node-1",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-4",
+        "msg_type": "coordinator",
+        "msg_id": 3,
+        "payload": {
+          "leader_id": "node-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-3",
+      "details": {
+        "key": "leader",
+        "value": "node-4"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "role_change",
+      "node_id": "node-3",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-4",
+        "msg_type": "coordinator",
+        "msg_id": 2,
+        "payload": {
+          "leader_id": "node-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-2",
+      "details": {
+        "key": "leader",
+        "value": "node-4"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "role_change",
+      "node_id": "node-2",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-4",
+        "msg_type": "coordinator",
+        "msg_id": 0,
+        "payload": {
+          "leader_id": "node-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-0",
+      "details": {
+        "key": "leader",
+        "value": "node-4"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "role_change",
+      "node_id": "node-0",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 4,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 5,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 6,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 7,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 7,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 5,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 4,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 6,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 8,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 9,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 10,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 11,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 9,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 10,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 8,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 11,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 12,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 13,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 14,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 15,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 12,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 13,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 15,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 14,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 16,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 17,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 18,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 19,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 19,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 16,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 17,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 18,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 20,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 21,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 22,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 23,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 23,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 22,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 21,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 20,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 24,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 25,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 26,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 27,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 26,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 27,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 25,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 24,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "crash",
+      "node_id": "node-4",
+      "details": {}
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 28,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 29,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 30,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 31,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "leader_timeout",
+      "node_id": "node-2",
+      "details": {
+        "suspected_leader": "node-4"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "election_start",
+      "node_id": "node-2",
+      "details": {}
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "election",
+        "msg_id": 32,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "election",
+        "msg_id": 33,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "leader_timeout",
+      "node_id": "node-3",
+      "details": {
+        "suspected_leader": "node-4"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "election_start",
+      "node_id": "node-3",
+      "details": {}
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "election",
+        "msg_id": 34,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "leader_timeout",
+      "node_id": "node-1",
+      "details": {
+        "suspected_leader": "node-4"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "election_start",
+      "node_id": "node-1",
+      "details": {}
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "election",
+        "msg_id": 35,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "election",
+        "msg_id": 36,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "election",
+        "msg_id": 37,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 29,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 31,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 30,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 28,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-3",
+        "msg_type": "election",
+        "msg_id": 34,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-2",
+        "msg_type": "election",
+        "msg_id": 32,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-1",
+        "msg_type": "election",
+        "msg_id": 35,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-1",
+        "msg_type": "election",
+        "msg_id": 37,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-2",
+        "msg_type": "election",
+        "msg_id": 33,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-1",
+        "msg_type": "election",
+        "msg_id": 36,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-2",
+      "details": {
+        "key": "leader",
+        "value": "node-2"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-2",
+      "details": {
+        "role": "leader"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "coordinator",
+        "msg_id": 38,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "coordinator",
+        "msg_id": 39,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 40,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "coordinator",
+        "msg_id": 41,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 42,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 43,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 44,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 45,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 46,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 47,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 48,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 49,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "election_ok",
+        "msg_id": 50,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "election_start",
+      "node_id": "node-2",
+      "details": {}
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "election",
+        "msg_id": 51,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "election",
+        "msg_id": 52,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-3",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-3",
+      "details": {
+        "role": "leader"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "coordinator",
+        "msg_id": 53,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "coordinator",
+        "msg_id": 54,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "coordinator",
+        "msg_id": 55,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "coordinator",
+        "msg_id": 56,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 57,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 58,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 59,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 60,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 61,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 62,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 63,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 64,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "election_ok",
+        "msg_id": 65,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "election_start",
+      "node_id": "node-3",
+      "details": {}
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "election",
+        "msg_id": 66,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-1",
+      "details": {
+        "key": "leader",
+        "value": "node-1"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-1",
+      "details": {
+        "role": "leader"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "coordinator",
+        "msg_id": 67,
+        "payload": {
+          "leader_id": "node-1"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "coordinator",
+        "msg_id": 68,
+        "payload": {
+          "leader_id": "node-1"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 69,
+        "payload": {
+          "leader_id": "node-1"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "coordinator",
+        "msg_id": 70,
+        "payload": {
+          "leader_id": "node-1"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 71,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 72,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 73,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 74,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 75,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 76,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 77,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 78,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-2",
+        "msg_type": "coordinator",
+        "msg_id": 41,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 44,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 46,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 58,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 56,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 79,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 80,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 81,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 82,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-2",
+        "msg_type": "election",
+        "msg_id": 51,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 42,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 45,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-3",
+        "msg_type": "election",
+        "msg_id": 66,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-2",
+        "msg_type": "election",
+        "msg_id": 52,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 47,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 83,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 84,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 85,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 86,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 43,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 87,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 88,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 89,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 90,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-1",
+        "msg_type": "coordinator",
+        "msg_id": 67,
+        "payload": {
+          "leader_id": "node-1"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-0",
+      "details": {
+        "key": "leader",
+        "value": "node-1"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-0",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 49,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-2",
+        "msg_type": "election_ok",
+        "msg_id": 50,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 91,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 92,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 93,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 94,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 59,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-1",
+        "msg_type": "coordinator",
+        "msg_id": 70,
+        "payload": {
+          "leader_id": "node-1"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 78,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-1",
+        "msg_type": "coordinator",
+        "msg_id": 69,
+        "payload": {
+          "leader_id": "node-1"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 62,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 95,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 96,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 97,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 98,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-2",
+        "msg_type": "coordinator",
+        "msg_id": 39,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-1",
+      "details": {
+        "key": "leader",
+        "value": "node-2"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-1",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 73,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-1",
+        "msg_type": "coordinator",
+        "msg_id": 68,
+        "payload": {
+          "leader_id": "node-1"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 55,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 48,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 61,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 54,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-1",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-1",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 75,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 63,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-2",
+        "msg_type": "coordinator",
+        "msg_id": 40,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 77,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 57,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-3",
+        "msg_type": "election_ok",
+        "msg_id": 65,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 64,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 89,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-2",
+        "msg_type": "coordinator",
+        "msg_id": 38,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-0",
+      "details": {
+        "key": "leader",
+        "value": "node-2"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-0",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 88,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 90,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 74,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 79,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 53,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-0",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-0",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 94,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 81,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 60,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 85,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 72,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 76,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 84,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 71,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 80,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 82,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 93,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 87,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 95,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 91,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 97,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 92,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 83,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 86,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 98,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 96,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-2",
+      "details": {
+        "key": "leader",
+        "value": "node-2"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-2",
+      "details": {
+        "role": "leader"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "coordinator",
+        "msg_id": 99,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "coordinator",
+        "msg_id": 100,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 101,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "coordinator",
+        "msg_id": 102,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 103,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 104,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 105,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 106,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 107,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 108,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 109,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 110,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-2",
+      "details": {
+        "key": "leader",
+        "value": "node-1"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-2",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-2",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-2",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-3",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-3",
+      "details": {
+        "role": "leader"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "coordinator",
+        "msg_id": 111,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "coordinator",
+        "msg_id": 112,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "coordinator",
+        "msg_id": 113,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "coordinator",
+        "msg_id": 114,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 115,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 116,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 117,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 118,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "election_ok",
+        "msg_id": 119,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "election_start",
+      "node_id": "node-3",
+      "details": {}
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "election",
+        "msg_id": 120,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-2",
+        "msg_type": "coordinator",
+        "msg_id": 100,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-1",
+      "details": {
+        "key": "leader",
+        "value": "node-2"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-1",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 106,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-3",
+        "msg_type": "election_ok",
+        "msg_id": 119,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 113,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-2",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-2",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 104,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 111,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-0",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-0",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 116,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 107,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 108,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 112,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-1",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-1",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 103,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 118,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 105,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 117,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-2",
+        "msg_type": "coordinator",
+        "msg_id": 102,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-2",
+        "msg_type": "coordinator",
+        "msg_id": 101,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-3",
+        "msg_type": "election",
+        "msg_id": 120,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-2",
+        "msg_type": "coordinator",
+        "msg_id": 99,
+        "payload": {
+          "leader_id": "node-2"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-0",
+      "details": {
+        "key": "leader",
+        "value": "node-2"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-0",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 110,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 115,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 114,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 109,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-3",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-3",
+      "details": {
+        "role": "leader"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "coordinator",
+        "msg_id": 121,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "coordinator",
+        "msg_id": 122,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "coordinator",
+        "msg_id": 123,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "coordinator",
+        "msg_id": 124,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 125,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 126,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 127,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 128,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 129,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 130,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 131,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 132,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "election_ok",
+        "msg_id": 133,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "election_start",
+      "node_id": "node-3",
+      "details": {}
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "election",
+        "msg_id": 134,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 124,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 126,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 131,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-3",
+        "msg_type": "election",
+        "msg_id": 134,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 130,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 125,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 123,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 121,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-2",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-2",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-0",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-0",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 122,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-1",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-1",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 129,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 128,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 132,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 127,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-3",
+        "msg_type": "election_ok",
+        "msg_id": 133,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-3",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-3",
+      "details": {
+        "role": "leader"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "coordinator",
+        "msg_id": 135,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "coordinator",
+        "msg_id": 136,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "coordinator",
+        "msg_id": 137,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "coordinator",
+        "msg_id": 138,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "heartbeat",
+        "msg_id": 139,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "heartbeat",
+        "msg_id": 140,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "heartbeat",
+        "msg_id": 141,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "heartbeat",
+        "msg_id": 142,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-3",
+      "details": {
+        "key": "leader",
+        "value": "node-1"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-3",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-3",
+      "details": {
+        "key": "leader",
+        "value": "node-2"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-3",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-3",
+      "details": {
+        "key": "leader",
+        "value": "node-2"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-3",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 136,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-1",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-1",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 139,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 142,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 140,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 135,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-0",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-0",
+      "details": {
+        "role": "follower"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-3",
+        "msg_type": "heartbeat",
+        "msg_id": 141,
+        "payload": {}
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 137,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-3",
+        "msg_type": "coordinator",
+        "msg_id": 138,
+        "payload": {
+          "leader_id": "node-3"
+        }
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "state_change",
+      "node_id": "node-2",
+      "details": {
+        "key": "leader",
+        "value": "node-3"
+      }
+    },
+    {
+      "time": 1.0,
+      "event_type": "role_change",
+      "node_id": "node-2",
+      "details": {
+        "role": "follower"
+      }
+    }
+  ]
+}
