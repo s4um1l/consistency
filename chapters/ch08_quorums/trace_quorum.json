@@ -1,0 +1,490 @@
+{
+  "nodes": [
+    "node-0",
+    "node-1",
+    "node-2"
+  ],
+  "chapter": "ch08",
+  "title": "Quorum Reads & Writes",
+  "timeline": [
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-0",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-1",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-2",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "write_request",
+        "msg_id": 0,
+        "payload": {
+          "key": "order:100",
+          "value": "Biryani"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-0",
+        "msg_type": "write_request",
+        "msg_id": 0,
+        "payload": {
+          "key": "order:100",
+          "value": "Biryani"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "quorum_write_start",
+      "node_id": "node-0",
+      "details": {
+        "key": "order:100",
+        "value": "Biryani",
+        "timestamp": 1216201.834066416,
+        "w": 2,
+        "request_id": "node-0-w-order:100-1216201.834066416"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-0",
+      "details": {
+        "key": "store:order:100",
+        "value": "Biryani"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "local_write",
+      "node_id": "node-0",
+      "details": {
+        "key": "order:100",
+        "value": "Biryani",
+        "timestamp": 1216201.834066416,
+        "is_hint": false
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "replicate",
+        "msg_id": 1,
+        "payload": {
+          "key": "order:100",
+          "value": "Biryani",
+          "timestamp": 1216201.834066416,
+          "request_id": "node-0-w-order:100-1216201.834066416"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "replicate",
+        "msg_id": 2,
+        "payload": {
+          "key": "order:100",
+          "value": "Biryani",
+          "timestamp": 1216201.834066416,
+          "request_id": "node-0-w-order:100-1216201.834066416"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-0",
+        "msg_type": "replicate",
+        "msg_id": 1,
+        "payload": {
+          "key": "order:100",
+          "value": "Biryani",
+          "timestamp": 1216201.834066416,
+          "request_id": "node-0-w-order:100-1216201.834066416"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-1",
+      "details": {
+        "key": "store:order:100",
+        "value": "Biryani"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "local_write",
+      "node_id": "node-1",
+      "details": {
+        "key": "order:100",
+        "value": "Biryani",
+        "timestamp": 1216201.834066416,
+        "is_hint": false
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "replicate_ack",
+        "msg_id": 3,
+        "payload": {
+          "request_id": "node-0-w-order:100-1216201.834066416",
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-0",
+        "msg_type": "replicate",
+        "msg_id": 2,
+        "payload": {
+          "key": "order:100",
+          "value": "Biryani",
+          "timestamp": 1216201.834066416,
+          "request_id": "node-0-w-order:100-1216201.834066416"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-2",
+      "details": {
+        "key": "store:order:100",
+        "value": "Biryani"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "local_write",
+      "node_id": "node-2",
+      "details": {
+        "key": "order:100",
+        "value": "Biryani",
+        "timestamp": 1216201.834066416,
+        "is_hint": false
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "replicate_ack",
+        "msg_id": 4,
+        "payload": {
+          "request_id": "node-0-w-order:100-1216201.834066416",
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-1",
+        "msg_type": "replicate_ack",
+        "msg_id": 3,
+        "payload": {
+          "request_id": "node-0-w-order:100-1216201.834066416",
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "quorum_write_done",
+      "node_id": "node-0",
+      "details": {
+        "key": "order:100",
+        "value": "Biryani",
+        "acks": 2,
+        "w": 2,
+        "request_id": "node-0-w-order:100-1216201.834066416"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "write_response",
+        "msg_id": 5,
+        "payload": {
+          "key": "order:100",
+          "success": true,
+          "acks": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-2",
+        "msg_type": "replicate_ack",
+        "msg_id": 4,
+        "payload": {
+          "request_id": "node-0-w-order:100-1216201.834066416",
+          "success": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-0",
+        "msg_type": "write_response",
+        "msg_id": 5,
+        "payload": {
+          "key": "order:100",
+          "success": true,
+          "acks": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "read_request",
+        "msg_id": 6,
+        "payload": {
+          "key": "order:100"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-0",
+        "msg_type": "read_request",
+        "msg_id": 6,
+        "payload": {
+          "key": "order:100"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "quorum_read_start",
+      "node_id": "node-0",
+      "details": {
+        "key": "order:100",
+        "r": 2,
+        "request_id": "node-0-r-order:100-1216202.339593208"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "fetch",
+        "msg_id": 7,
+        "payload": {
+          "key": "order:100",
+          "request_id": "node-0-r-order:100-1216202.339593208"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "fetch",
+        "msg_id": 8,
+        "payload": {
+          "key": "order:100",
+          "request_id": "node-0-r-order:100-1216202.339593208"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-0",
+        "msg_type": "fetch",
+        "msg_id": 7,
+        "payload": {
+          "key": "order:100",
+          "request_id": "node-0-r-order:100-1216202.339593208"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "fetch_response",
+        "msg_id": 9,
+        "payload": {
+          "key": "order:100",
+          "value": "Biryani",
+          "timestamp": 1216201.834066416,
+          "request_id": "node-0-r-order:100-1216202.339593208"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-0",
+        "msg_type": "fetch",
+        "msg_id": 8,
+        "payload": {
+          "key": "order:100",
+          "request_id": "node-0-r-order:100-1216202.339593208"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "fetch_response",
+        "msg_id": 10,
+        "payload": {
+          "key": "order:100",
+          "value": "Biryani",
+          "timestamp": 1216201.834066416,
+          "request_id": "node-0-r-order:100-1216202.339593208"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-1",
+        "msg_type": "fetch_response",
+        "msg_id": 9,
+        "payload": {
+          "key": "order:100",
+          "value": "Biryani",
+          "timestamp": 1216201.834066416,
+          "request_id": "node-0-r-order:100-1216202.339593208"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "quorum_read_done",
+      "node_id": "node-0",
+      "details": {
+        "key": "order:100",
+        "value": "Biryani",
+        "timestamp": 1216201.834066416,
+        "responses": 2,
+        "r": 2,
+        "request_id": "node-0-r-order:100-1216202.339593208"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "read_response",
+        "msg_id": 11,
+        "payload": {
+          "key": "order:100",
+          "value": "Biryani",
+          "timestamp": 1216201.834066416
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-2",
+        "msg_type": "fetch_response",
+        "msg_id": 10,
+        "payload": {
+          "key": "order:100",
+          "value": "Biryani",
+          "timestamp": 1216201.834066416,
+          "request_id": "node-0-r-order:100-1216202.339593208"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-0",
+        "msg_type": "read_response",
+        "msg_id": 11,
+        "payload": {
+          "key": "order:100",
+          "value": "Biryani",
+          "timestamp": 1216201.834066416
+        }
+      }
+    }
+  ]
+}
