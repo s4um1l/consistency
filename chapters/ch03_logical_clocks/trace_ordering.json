@@ -1,0 +1,199 @@
+{
+  "nodes": [
+    "mumbai",
+    "singapore",
+    "frankfurt"
+  ],
+  "chapter": "ch03",
+  "title": "Logical Clocks \u2014 Causality Detection",
+  "timeline": [
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "mumbai",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "singapore",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "frankfurt",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "lamport",
+        "value": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "vector",
+        "value": {
+          "mumbai": 1,
+          "singapore": 0,
+          "frankfurt": 0
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "lamport",
+        "value": 2
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "vector",
+        "value": {
+          "mumbai": 2,
+          "singapore": 0,
+          "frankfurt": 0
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "singapore",
+        "msg_type": "clock_msg",
+        "msg_id": 0,
+        "payload": {
+          "event_name": "replicate_order",
+          "lamport_ts": 2,
+          "vector_ts": {
+            "mumbai": 2,
+            "singapore": 0,
+            "frankfurt": 0
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "singapore",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "clock_msg",
+        "msg_id": 0,
+        "payload": {
+          "event_name": "replicate_order",
+          "lamport_ts": 2,
+          "vector_ts": {
+            "mumbai": 2,
+            "singapore": 0,
+            "frankfurt": 0
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "lamport",
+        "value": 3
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "vector",
+        "value": {
+          "mumbai": 2,
+          "singapore": 1,
+          "frankfurt": 0
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "lamport",
+        "value": 4
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "vector",
+        "value": {
+          "mumbai": 2,
+          "singapore": 2,
+          "frankfurt": 0
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "lamport",
+        "value": 3
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "vector",
+        "value": {
+          "mumbai": 3,
+          "singapore": 0,
+          "frankfurt": 0
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "lamport",
+        "value": 5
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "vector",
+        "value": {
+          "mumbai": 2,
+          "singapore": 3,
+          "frankfurt": 0
+        }
+      }
+    }
+  ]
+}
