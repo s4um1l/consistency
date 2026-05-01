@@ -1,0 +1,604 @@
+{
+  "nodes": [
+    "node-0",
+    "node-1",
+    "node-2",
+    "node-3",
+    "node-4"
+  ],
+  "chapter": "ch06",
+  "title": "Single-Decree Paxos",
+  "timeline": [
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-0",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-1",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-2",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-3",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-4",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "paxos_prepare",
+      "node_id": "node-0",
+      "details": {
+        "proposal": 1,
+        "value": "process_order_42"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "prepare",
+        "msg_id": 0,
+        "payload": {
+          "proposal": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "prepare",
+        "msg_id": 1,
+        "payload": {
+          "proposal": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "prepare",
+        "msg_id": 2,
+        "payload": {
+          "proposal": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "prepare",
+        "msg_id": 3,
+        "payload": {
+          "proposal": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-0",
+        "msg_type": "prepare",
+        "msg_id": 1,
+        "payload": {
+          "proposal": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "promise",
+        "msg_id": 4,
+        "payload": {
+          "proposal": 1,
+          "accepted_proposal": 0,
+          "accepted_value": null
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "paxos_promise",
+      "node_id": "node-2",
+      "details": {
+        "proposal": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-0",
+        "msg_type": "prepare",
+        "msg_id": 3,
+        "payload": {
+          "proposal": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "promise",
+        "msg_id": 5,
+        "payload": {
+          "proposal": 1,
+          "accepted_proposal": 0,
+          "accepted_value": null
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "paxos_promise",
+      "node_id": "node-4",
+      "details": {
+        "proposal": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-0",
+        "msg_type": "prepare",
+        "msg_id": 2,
+        "payload": {
+          "proposal": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "promise",
+        "msg_id": 6,
+        "payload": {
+          "proposal": 1,
+          "accepted_proposal": 0,
+          "accepted_value": null
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "paxos_promise",
+      "node_id": "node-3",
+      "details": {
+        "proposal": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-0",
+        "msg_type": "prepare",
+        "msg_id": 0,
+        "payload": {
+          "proposal": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "promise",
+        "msg_id": 7,
+        "payload": {
+          "proposal": 1,
+          "accepted_proposal": 0,
+          "accepted_value": null
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "paxos_promise",
+      "node_id": "node-1",
+      "details": {
+        "proposal": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-2",
+        "msg_type": "promise",
+        "msg_id": 4,
+        "payload": {
+          "proposal": 1,
+          "accepted_proposal": 0,
+          "accepted_value": null
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-1",
+        "msg_type": "promise",
+        "msg_id": 7,
+        "payload": {
+          "proposal": 1,
+          "accepted_proposal": 0,
+          "accepted_value": null
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "paxos_accept_phase",
+      "node_id": "node-0",
+      "details": {
+        "proposal": 1,
+        "value": "process_order_42"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-1",
+        "msg_type": "accept_request",
+        "msg_id": 8,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-2",
+        "msg_type": "accept_request",
+        "msg_id": 9,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-3",
+        "msg_type": "accept_request",
+        "msg_id": 10,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-0",
+      "details": {
+        "dst": "node-4",
+        "msg_type": "accept_request",
+        "msg_id": 11,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-4",
+        "msg_type": "promise",
+        "msg_id": 5,
+        "payload": {
+          "proposal": 1,
+          "accepted_proposal": 0,
+          "accepted_value": null
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-3",
+        "msg_type": "promise",
+        "msg_id": 6,
+        "payload": {
+          "proposal": 1,
+          "accepted_proposal": 0,
+          "accepted_value": null
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-2",
+      "details": {
+        "src": "node-0",
+        "msg_type": "accept_request",
+        "msg_id": 9,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-2",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "accepted",
+        "msg_id": 12,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "paxos_accepted",
+      "node_id": "node-2",
+      "details": {
+        "proposal": 1,
+        "value": "process_order_42"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-3",
+      "details": {
+        "src": "node-0",
+        "msg_type": "accept_request",
+        "msg_id": 10,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-3",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "accepted",
+        "msg_id": 13,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "paxos_accepted",
+      "node_id": "node-3",
+      "details": {
+        "proposal": 1,
+        "value": "process_order_42"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-1",
+      "details": {
+        "src": "node-0",
+        "msg_type": "accept_request",
+        "msg_id": 8,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-1",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "accepted",
+        "msg_id": 14,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "paxos_accepted",
+      "node_id": "node-1",
+      "details": {
+        "proposal": 1,
+        "value": "process_order_42"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-4",
+      "details": {
+        "src": "node-0",
+        "msg_type": "accept_request",
+        "msg_id": 11,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-4",
+      "details": {
+        "dst": "node-0",
+        "msg_type": "accepted",
+        "msg_id": 15,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "paxos_accepted",
+      "node_id": "node-4",
+      "details": {
+        "proposal": 1,
+        "value": "process_order_42"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-2",
+        "msg_type": "accepted",
+        "msg_id": 12,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-3",
+        "msg_type": "accepted",
+        "msg_id": 13,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-0",
+      "details": {
+        "key": "decided",
+        "value": true
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-0",
+      "details": {
+        "key": "decided_value",
+        "value": "process_order_42"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "paxos_decided",
+      "node_id": "node-0",
+      "details": {
+        "proposal": 1,
+        "value": "process_order_42"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-4",
+        "msg_type": "accepted",
+        "msg_id": 15,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-0",
+      "details": {
+        "src": "node-1",
+        "msg_type": "accepted",
+        "msg_id": 14,
+        "payload": {
+          "proposal": 1,
+          "value": "process_order_42"
+        }
+      }
+    }
+  ]
+}
