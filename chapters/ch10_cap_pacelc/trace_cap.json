@@ -1,0 +1,5752 @@
+{
+  "nodes": [
+    "dc-east",
+    "dc-west",
+    "dc-eu"
+  ],
+  "chapter": "ch10",
+  "title": "CAP Theorem: CP vs AP",
+  "timeline": [
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "dc-east",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "dc-west",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "dc-eu",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "replicate",
+        "msg_id": 0,
+        "payload": {
+          "write_id": 1,
+          "key": "menu",
+          "value": "v1",
+          "version": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "replicate",
+        "msg_id": 1,
+        "payload": {
+          "write_id": 1,
+          "key": "menu",
+          "value": "v1",
+          "version": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "replicate",
+        "msg_id": 1,
+        "payload": {
+          "write_id": 1,
+          "key": "menu",
+          "value": "v1",
+          "version": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "version",
+        "value": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "replicate_ack",
+        "msg_id": 2,
+        "payload": {
+          "write_id": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "replicate",
+        "msg_id": 0,
+        "payload": {
+          "write_id": 1,
+          "key": "menu",
+          "value": "v1",
+          "version": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "version",
+        "value": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "replicate_ack",
+        "msg_id": 3,
+        "payload": {
+          "write_id": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "replicate_ack",
+        "msg_id": 2,
+        "payload": {
+          "write_id": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "replicate_ack",
+        "msg_id": 3,
+        "payload": {
+          "write_id": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "version",
+        "value": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_accepted",
+      "node_id": "dc-east",
+      "details": {
+        "key": "menu",
+        "value": "v1",
+        "version": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "partition",
+      "node_id": "dc-eu",
+      "details": {
+        "peer": "dc-east"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "partition",
+      "node_id": "dc-eu",
+      "details": {
+        "peer": "dc-west"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "replicate",
+        "msg_id": 4,
+        "payload": {
+          "write_id": 2,
+          "key": "menu",
+          "value": "v2",
+          "version": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "replicate",
+        "msg_id": 5,
+        "payload": {
+          "write_id": 2,
+          "key": "menu",
+          "value": "v2",
+          "version": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_partition",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "replicate",
+        "msg_id": 5
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "replicate",
+        "msg_id": 4,
+        "payload": {
+          "write_id": 2,
+          "key": "menu",
+          "value": "v2",
+          "version": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "version",
+        "value": 2
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "replicate_ack",
+        "msg_id": 6,
+        "payload": {
+          "write_id": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "replicate_ack",
+        "msg_id": 6,
+        "payload": {
+          "write_id": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "version",
+        "value": 2
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_accepted",
+      "node_id": "dc-east",
+      "details": {
+        "key": "menu",
+        "value": "v2",
+        "version": 2
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "replicate",
+        "msg_id": 7,
+        "payload": {
+          "write_id": 1,
+          "key": "menu",
+          "value": "v2-eu",
+          "version": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "replicate",
+        "msg_id": 8,
+        "payload": {
+          "write_id": 1,
+          "key": "menu",
+          "value": "v2-eu",
+          "version": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_partition",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "replicate",
+        "msg_id": 7
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_partition",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "replicate",
+        "msg_id": 8
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_rejected",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "menu",
+        "value": "v2-eu",
+        "reason": "quorum_unreachable"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "heal",
+      "node_id": "dc-eu",
+      "details": {
+        "peer": "dc-east"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "heal",
+      "node_id": "dc-eu",
+      "details": {
+        "peer": "dc-west"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "sync_request",
+        "msg_id": 9,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "sync_request",
+        "msg_id": 10,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "sync_request",
+        "msg_id": 10,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "sync_response",
+        "msg_id": 11,
+        "payload": {
+          "data": {
+            "menu": "v2"
+          },
+          "version": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "sync_request",
+        "msg_id": 9,
+        "payload": {}
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "sync_response",
+        "msg_id": 12,
+        "payload": {
+          "data": {
+            "menu": "v2"
+          },
+          "version": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "sync_response",
+        "msg_id": 11,
+        "payload": {
+          "data": {
+            "menu": "v2"
+          },
+          "version": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "version",
+        "value": 2
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "sync_response",
+        "msg_id": 12,
+        "payload": {
+          "data": {
+            "menu": "v2"
+          },
+          "version": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "dc-east",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "dc-west",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "dc-eu",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_accepted",
+      "node_id": "dc-east",
+      "details": {
+        "key": "menu",
+        "value": "v1"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "replicate",
+        "msg_id": 13,
+        "payload": {
+          "key": "menu",
+          "value": "v1",
+          "timestamp": 1216736.172457083
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "replicate",
+        "msg_id": 14,
+        "payload": {
+          "key": "menu",
+          "value": "v1",
+          "timestamp": 1216736.172457083
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 15,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 16,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "replicate",
+        "msg_id": 14,
+        "payload": {
+          "key": "menu",
+          "value": "v1",
+          "timestamp": 1216736.172457083
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 17,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 18,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 16,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 15,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 19,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 20,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "replicate",
+        "msg_id": 13,
+        "payload": {
+          "key": "menu",
+          "value": "v1",
+          "timestamp": 1216736.172457083
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 20,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 18,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 17,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 19,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 21,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 22,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 23,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 24,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 22,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 25,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 26,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 21,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 23,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 25,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 24,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 26,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "partition",
+      "node_id": "dc-eu",
+      "details": {
+        "peer": "dc-east"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "partition",
+      "node_id": "dc-eu",
+      "details": {
+        "peer": "dc-west"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 27,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 28,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 29,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 30,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 31,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 32,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_partition",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 28
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_partition",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 30
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_partition",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 31
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_partition",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 32
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 29,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 27,
+        "payload": {
+          "data": {
+            "menu": "v1"
+          },
+          "timestamps": {
+            "menu": 1216736.172457083
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-east"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_accepted",
+      "node_id": "dc-east",
+      "details": {
+        "key": "menu",
+        "value": "v2-east"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "replicate",
+        "msg_id": 33,
+        "payload": {
+          "key": "menu",
+          "value": "v2-east",
+          "timestamp": 1216736.674153916
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "replicate",
+        "msg_id": 34,
+        "payload": {
+          "key": "menu",
+          "value": "v2-east",
+          "timestamp": 1216736.674153916
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_partition",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "replicate",
+        "msg_id": 34
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "replicate",
+        "msg_id": 33,
+        "payload": {
+          "key": "menu",
+          "value": "v2-east",
+          "timestamp": 1216736.674153916
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-east"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_accepted",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "menu",
+        "value": "v2-eu"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "replicate",
+        "msg_id": 35,
+        "payload": {
+          "key": "menu",
+          "value": "v2-eu",
+          "timestamp": 1216736.724994541
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "replicate",
+        "msg_id": 36,
+        "payload": {
+          "key": "menu",
+          "value": "v2-eu",
+          "timestamp": 1216736.724994541
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_partition",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "replicate",
+        "msg_id": 35
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_partition",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "replicate",
+        "msg_id": 36
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 37,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 38,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_partition",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 37
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_partition",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 38
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 39,
+        "payload": {
+          "data": {
+            "menu": "v2-east"
+          },
+          "timestamps": {
+            "menu": 1216736.674153916
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 40,
+        "payload": {
+          "data": {
+            "menu": "v2-east"
+          },
+          "timestamps": {
+            "menu": 1216736.674153916
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_partition",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 40
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 41,
+        "payload": {
+          "data": {
+            "menu": "v2-east"
+          },
+          "timestamps": {
+            "menu": 1216736.674153916
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 42,
+        "payload": {
+          "data": {
+            "menu": "v2-east"
+          },
+          "timestamps": {
+            "menu": 1216736.674153916
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "drop_partition",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 42
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 39,
+        "payload": {
+          "data": {
+            "menu": "v2-east"
+          },
+          "timestamps": {
+            "menu": 1216736.674153916
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-east"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 41,
+        "payload": {
+          "data": {
+            "menu": "v2-east"
+          },
+          "timestamps": {
+            "menu": 1216736.674153916
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-east"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "heal",
+      "node_id": "dc-eu",
+      "details": {
+        "peer": "dc-east"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "heal",
+      "node_id": "dc-eu",
+      "details": {
+        "peer": "dc-west"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 43,
+        "payload": {
+          "data": {
+            "menu": "v2-east"
+          },
+          "timestamps": {
+            "menu": 1216736.674153916
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 44,
+        "payload": {
+          "data": {
+            "menu": "v2-east"
+          },
+          "timestamps": {
+            "menu": 1216736.674153916
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 45,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 46,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 43,
+        "payload": {
+          "data": {
+            "menu": "v2-east"
+          },
+          "timestamps": {
+            "menu": 1216736.674153916
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-east"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 46,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 45,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 47,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 48,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 44,
+        "payload": {
+          "data": {
+            "menu": "v2-east"
+          },
+          "timestamps": {
+            "menu": 1216736.674153916
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 47,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 48,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 49,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 50,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 50,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 51,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 52,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 49,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 51,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 53,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 54,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 52,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 53,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 54,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 55,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 56,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 56,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 57,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 58,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 59,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 60,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 55,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 58,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 59,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 57,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 60,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 61,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 62,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 61,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 63,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 64,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 62,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 65,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 66,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 65,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 66,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 63,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 64,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 67,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 68,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 69,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 70,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 71,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 72,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 68,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 67,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 70,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 69,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 71,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 72,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 73,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 74,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 75,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 76,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 77,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 78,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 73,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 74,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 75,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 76,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 78,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 77,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 79,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 80,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 80,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 81,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 82,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 83,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 84,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 79,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 82,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 83,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 81,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 84,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 85,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 86,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 87,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 88,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 89,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 90,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 86,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 85,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 87,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 90,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 88,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 89,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 91,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 92,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 93,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 94,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 95,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 96,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 91,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 94,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 93,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 92,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 96,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 95,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 97,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 98,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 97,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 99,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 100,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 98,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 101,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 102,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 99,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 102,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 101,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 100,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 103,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 104,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 105,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 106,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 107,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 108,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 103,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 105,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 108,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 104,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 106,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 107,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 109,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 110,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 111,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 112,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 113,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 114,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 112,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 109,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 111,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 113,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 114,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 110,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 115,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 116,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 117,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 118,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 119,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 120,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 118,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 117,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 115,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 116,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 119,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 120,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 121,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-eu",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 122,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 123,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-east",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 124,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 124,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 125,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "dc-west",
+      "details": {
+        "dst": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 126,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-east",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 121,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-east",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-east",
+        "msg_type": "gossip_state",
+        "msg_id": 123,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-west",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-west",
+      "details": {
+        "src": "dc-eu",
+        "msg_type": "gossip_state",
+        "msg_id": 122,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "dc-eu",
+      "details": {
+        "src": "dc-west",
+        "msg_type": "gossip_state",
+        "msg_id": 126,
+        "payload": {
+          "data": {
+            "menu": "v2-eu"
+          },
+          "timestamps": {
+            "menu": 1216736.724994541
+          }
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "dc-eu",
+      "details": {
+        "key": "data",
+        "value": {
+          "menu": "v2-eu"
+        }
+      }
+    }
+  ]
+}

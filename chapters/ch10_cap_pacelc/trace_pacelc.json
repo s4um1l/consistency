@@ -1,0 +1,2282 @@
+{
+  "nodes": [
+    "node-a",
+    "node-b",
+    "node-c"
+  ],
+  "chapter": "ch10",
+  "title": "PACELC: Latency vs Consistency",
+  "timeline": [
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-a",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-b",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-c",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-b",
+        "msg_type": "replicate",
+        "msg_id": 0,
+        "payload": {
+          "write_id": 1,
+          "key": "item-0",
+          "value": "value-0",
+          "version": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "replicate",
+        "msg_id": 1,
+        "payload": {
+          "write_id": 1,
+          "key": "item-0",
+          "value": "value-0",
+          "version": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 1,
+        "payload": {
+          "write_id": 1,
+          "key": "item-0",
+          "value": "value-0",
+          "version": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-c",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-c",
+      "details": {
+        "key": "version",
+        "value": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-c",
+      "details": {
+        "dst": "node-a",
+        "msg_type": "replicate_ack",
+        "msg_id": 2,
+        "payload": {
+          "write_id": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-b",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 0,
+        "payload": {
+          "write_id": 1,
+          "key": "item-0",
+          "value": "value-0",
+          "version": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-b",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-b",
+      "details": {
+        "key": "version",
+        "value": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-b",
+      "details": {
+        "dst": "node-a",
+        "msg_type": "replicate_ack",
+        "msg_id": 3,
+        "payload": {
+          "write_id": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-a",
+      "details": {
+        "src": "node-c",
+        "msg_type": "replicate_ack",
+        "msg_id": 2,
+        "payload": {
+          "write_id": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-a",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-a",
+      "details": {
+        "key": "version",
+        "value": 1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_accepted",
+      "node_id": "node-a",
+      "details": {
+        "key": "item-0",
+        "value": "value-0",
+        "latency_ms": 54.1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-a",
+      "details": {
+        "src": "node-b",
+        "msg_type": "replicate_ack",
+        "msg_id": 3,
+        "payload": {
+          "write_id": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-b",
+        "msg_type": "replicate",
+        "msg_id": 4,
+        "payload": {
+          "write_id": 2,
+          "key": "item-1",
+          "value": "value-1",
+          "version": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "replicate",
+        "msg_id": 5,
+        "payload": {
+          "write_id": 2,
+          "key": "item-1",
+          "value": "value-1",
+          "version": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 5,
+        "payload": {
+          "write_id": 2,
+          "key": "item-1",
+          "value": "value-1",
+          "version": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-c",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-c",
+      "details": {
+        "key": "version",
+        "value": 2
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-c",
+      "details": {
+        "dst": "node-a",
+        "msg_type": "replicate_ack",
+        "msg_id": 6,
+        "payload": {
+          "write_id": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-b",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 4,
+        "payload": {
+          "write_id": 2,
+          "key": "item-1",
+          "value": "value-1",
+          "version": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-b",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-b",
+      "details": {
+        "key": "version",
+        "value": 2
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-b",
+      "details": {
+        "dst": "node-a",
+        "msg_type": "replicate_ack",
+        "msg_id": 7,
+        "payload": {
+          "write_id": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-a",
+      "details": {
+        "src": "node-b",
+        "msg_type": "replicate_ack",
+        "msg_id": 7,
+        "payload": {
+          "write_id": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-a",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-a",
+      "details": {
+        "key": "version",
+        "value": 2
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_accepted",
+      "node_id": "node-a",
+      "details": {
+        "key": "item-1",
+        "value": "value-1",
+        "latency_ms": 75.8
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-a",
+      "details": {
+        "src": "node-c",
+        "msg_type": "replicate_ack",
+        "msg_id": 6,
+        "payload": {
+          "write_id": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-b",
+        "msg_type": "replicate",
+        "msg_id": 8,
+        "payload": {
+          "write_id": 3,
+          "key": "item-2",
+          "value": "value-2",
+          "version": 3
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "replicate",
+        "msg_id": 9,
+        "payload": {
+          "write_id": 3,
+          "key": "item-2",
+          "value": "value-2",
+          "version": 3
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 9,
+        "payload": {
+          "write_id": 3,
+          "key": "item-2",
+          "value": "value-2",
+          "version": 3
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-c",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-c",
+      "details": {
+        "key": "version",
+        "value": 3
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-c",
+      "details": {
+        "dst": "node-a",
+        "msg_type": "replicate_ack",
+        "msg_id": 10,
+        "payload": {
+          "write_id": 3
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-b",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 8,
+        "payload": {
+          "write_id": 3,
+          "key": "item-2",
+          "value": "value-2",
+          "version": 3
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-b",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-b",
+      "details": {
+        "key": "version",
+        "value": 3
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-b",
+      "details": {
+        "dst": "node-a",
+        "msg_type": "replicate_ack",
+        "msg_id": 11,
+        "payload": {
+          "write_id": 3
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-a",
+      "details": {
+        "src": "node-c",
+        "msg_type": "replicate_ack",
+        "msg_id": 10,
+        "payload": {
+          "write_id": 3
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-a",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-a",
+      "details": {
+        "key": "version",
+        "value": 3
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_accepted",
+      "node_id": "node-a",
+      "details": {
+        "key": "item-2",
+        "value": "value-2",
+        "latency_ms": 54.3
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-a",
+      "details": {
+        "src": "node-b",
+        "msg_type": "replicate_ack",
+        "msg_id": 11,
+        "payload": {
+          "write_id": 3
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-b",
+        "msg_type": "replicate",
+        "msg_id": 12,
+        "payload": {
+          "write_id": 4,
+          "key": "item-3",
+          "value": "value-3",
+          "version": 4
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "replicate",
+        "msg_id": 13,
+        "payload": {
+          "write_id": 4,
+          "key": "item-3",
+          "value": "value-3",
+          "version": 4
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-b",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 12,
+        "payload": {
+          "write_id": 4,
+          "key": "item-3",
+          "value": "value-3",
+          "version": 4
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-b",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2",
+          "item-3": "value-3"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-b",
+      "details": {
+        "key": "version",
+        "value": 4
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-b",
+      "details": {
+        "dst": "node-a",
+        "msg_type": "replicate_ack",
+        "msg_id": 14,
+        "payload": {
+          "write_id": 4
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 13,
+        "payload": {
+          "write_id": 4,
+          "key": "item-3",
+          "value": "value-3",
+          "version": 4
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-c",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2",
+          "item-3": "value-3"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-c",
+      "details": {
+        "key": "version",
+        "value": 4
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-c",
+      "details": {
+        "dst": "node-a",
+        "msg_type": "replicate_ack",
+        "msg_id": 15,
+        "payload": {
+          "write_id": 4
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-a",
+      "details": {
+        "src": "node-b",
+        "msg_type": "replicate_ack",
+        "msg_id": 14,
+        "payload": {
+          "write_id": 4
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-a",
+      "details": {
+        "src": "node-c",
+        "msg_type": "replicate_ack",
+        "msg_id": 15,
+        "payload": {
+          "write_id": 4
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-a",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2",
+          "item-3": "value-3"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-a",
+      "details": {
+        "key": "version",
+        "value": 4
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_accepted",
+      "node_id": "node-a",
+      "details": {
+        "key": "item-3",
+        "value": "value-3",
+        "latency_ms": 70.8
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-b",
+        "msg_type": "replicate",
+        "msg_id": 16,
+        "payload": {
+          "write_id": 5,
+          "key": "item-4",
+          "value": "value-4",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "replicate",
+        "msg_id": 17,
+        "payload": {
+          "write_id": 5,
+          "key": "item-4",
+          "value": "value-4",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-b",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 16,
+        "payload": {
+          "write_id": 5,
+          "key": "item-4",
+          "value": "value-4",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-b",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2",
+          "item-3": "value-3",
+          "item-4": "value-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-b",
+      "details": {
+        "key": "version",
+        "value": 5
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-b",
+      "details": {
+        "dst": "node-a",
+        "msg_type": "replicate_ack",
+        "msg_id": 18,
+        "payload": {
+          "write_id": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 17,
+        "payload": {
+          "write_id": 5,
+          "key": "item-4",
+          "value": "value-4",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-c",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2",
+          "item-3": "value-3",
+          "item-4": "value-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-c",
+      "details": {
+        "key": "version",
+        "value": 5
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-c",
+      "details": {
+        "dst": "node-a",
+        "msg_type": "replicate_ack",
+        "msg_id": 19,
+        "payload": {
+          "write_id": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-a",
+      "details": {
+        "src": "node-c",
+        "msg_type": "replicate_ack",
+        "msg_id": 19,
+        "payload": {
+          "write_id": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-a",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2",
+          "item-3": "value-3",
+          "item-4": "value-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-a",
+      "details": {
+        "key": "version",
+        "value": 5
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_accepted",
+      "node_id": "node-a",
+      "details": {
+        "key": "item-4",
+        "value": "value-4",
+        "latency_ms": 65.7
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-a",
+      "details": {
+        "src": "node-b",
+        "msg_type": "replicate_ack",
+        "msg_id": 18,
+        "payload": {
+          "write_id": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-c",
+      "details": {
+        "dst": "node-a",
+        "msg_type": "read_request",
+        "msg_id": 20,
+        "payload": {
+          "read_id": 1,
+          "key": "item-0"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-c",
+      "details": {
+        "dst": "node-b",
+        "msg_type": "read_request",
+        "msg_id": 21,
+        "payload": {
+          "read_id": 1,
+          "key": "item-0"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-b",
+      "details": {
+        "src": "node-c",
+        "msg_type": "read_request",
+        "msg_id": 21,
+        "payload": {
+          "read_id": 1,
+          "key": "item-0"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-b",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "read_response",
+        "msg_id": 22,
+        "payload": {
+          "read_id": 1,
+          "value": "value-0",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-a",
+      "details": {
+        "src": "node-c",
+        "msg_type": "read_request",
+        "msg_id": 20,
+        "payload": {
+          "read_id": 1,
+          "key": "item-0"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "read_response",
+        "msg_id": 23,
+        "payload": {
+          "read_id": 1,
+          "value": "value-0",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-a",
+        "msg_type": "read_response",
+        "msg_id": 23,
+        "payload": {
+          "read_id": 1,
+          "value": "value-0",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "read_complete",
+      "node_id": "node-c",
+      "details": {
+        "key": "item-0",
+        "value": "value-0",
+        "latency_ms": 81.1
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-b",
+        "msg_type": "read_response",
+        "msg_id": 22,
+        "payload": {
+          "read_id": 1,
+          "value": "value-0",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-c",
+      "details": {
+        "dst": "node-a",
+        "msg_type": "read_request",
+        "msg_id": 24,
+        "payload": {
+          "read_id": 2,
+          "key": "item-1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-c",
+      "details": {
+        "dst": "node-b",
+        "msg_type": "read_request",
+        "msg_id": 25,
+        "payload": {
+          "read_id": 2,
+          "key": "item-1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-b",
+      "details": {
+        "src": "node-c",
+        "msg_type": "read_request",
+        "msg_id": 25,
+        "payload": {
+          "read_id": 2,
+          "key": "item-1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-b",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "read_response",
+        "msg_id": 26,
+        "payload": {
+          "read_id": 2,
+          "value": "value-1",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-b",
+        "msg_type": "read_response",
+        "msg_id": 26,
+        "payload": {
+          "read_id": 2,
+          "value": "value-1",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-a",
+      "details": {
+        "src": "node-c",
+        "msg_type": "read_request",
+        "msg_id": 24,
+        "payload": {
+          "read_id": 2,
+          "key": "item-1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "read_response",
+        "msg_id": 27,
+        "payload": {
+          "read_id": 2,
+          "value": "value-1",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "read_complete",
+      "node_id": "node-c",
+      "details": {
+        "key": "item-1",
+        "value": "value-1",
+        "latency_ms": 60.6
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-a",
+        "msg_type": "read_response",
+        "msg_id": 27,
+        "payload": {
+          "read_id": 2,
+          "value": "value-1",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-c",
+      "details": {
+        "dst": "node-a",
+        "msg_type": "read_request",
+        "msg_id": 28,
+        "payload": {
+          "read_id": 3,
+          "key": "item-2"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-c",
+      "details": {
+        "dst": "node-b",
+        "msg_type": "read_request",
+        "msg_id": 29,
+        "payload": {
+          "read_id": 3,
+          "key": "item-2"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-b",
+      "details": {
+        "src": "node-c",
+        "msg_type": "read_request",
+        "msg_id": 29,
+        "payload": {
+          "read_id": 3,
+          "key": "item-2"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-b",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "read_response",
+        "msg_id": 30,
+        "payload": {
+          "read_id": 3,
+          "value": "value-2",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-a",
+      "details": {
+        "src": "node-c",
+        "msg_type": "read_request",
+        "msg_id": 28,
+        "payload": {
+          "read_id": 3,
+          "key": "item-2"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "read_response",
+        "msg_id": 31,
+        "payload": {
+          "read_id": 3,
+          "value": "value-2",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-b",
+        "msg_type": "read_response",
+        "msg_id": 30,
+        "payload": {
+          "read_id": 3,
+          "value": "value-2",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "read_complete",
+      "node_id": "node-c",
+      "details": {
+        "key": "item-2",
+        "value": "value-2",
+        "latency_ms": 98.0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-a",
+        "msg_type": "read_response",
+        "msg_id": 31,
+        "payload": {
+          "read_id": 3,
+          "value": "value-2",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-c",
+      "details": {
+        "dst": "node-a",
+        "msg_type": "read_request",
+        "msg_id": 32,
+        "payload": {
+          "read_id": 4,
+          "key": "item-3"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-c",
+      "details": {
+        "dst": "node-b",
+        "msg_type": "read_request",
+        "msg_id": 33,
+        "payload": {
+          "read_id": 4,
+          "key": "item-3"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-a",
+      "details": {
+        "src": "node-c",
+        "msg_type": "read_request",
+        "msg_id": 32,
+        "payload": {
+          "read_id": 4,
+          "key": "item-3"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "read_response",
+        "msg_id": 34,
+        "payload": {
+          "read_id": 4,
+          "value": "value-3",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-b",
+      "details": {
+        "src": "node-c",
+        "msg_type": "read_request",
+        "msg_id": 33,
+        "payload": {
+          "read_id": 4,
+          "key": "item-3"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-b",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "read_response",
+        "msg_id": 35,
+        "payload": {
+          "read_id": 4,
+          "value": "value-3",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-a",
+        "msg_type": "read_response",
+        "msg_id": 34,
+        "payload": {
+          "read_id": 4,
+          "value": "value-3",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "read_complete",
+      "node_id": "node-c",
+      "details": {
+        "key": "item-3",
+        "value": "value-3",
+        "latency_ms": 80.5
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-b",
+        "msg_type": "read_response",
+        "msg_id": 35,
+        "payload": {
+          "read_id": 4,
+          "value": "value-3",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-c",
+      "details": {
+        "dst": "node-a",
+        "msg_type": "read_request",
+        "msg_id": 36,
+        "payload": {
+          "read_id": 5,
+          "key": "item-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-c",
+      "details": {
+        "dst": "node-b",
+        "msg_type": "read_request",
+        "msg_id": 37,
+        "payload": {
+          "read_id": 5,
+          "key": "item-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-b",
+      "details": {
+        "src": "node-c",
+        "msg_type": "read_request",
+        "msg_id": 37,
+        "payload": {
+          "read_id": 5,
+          "key": "item-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-b",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "read_response",
+        "msg_id": 38,
+        "payload": {
+          "read_id": 5,
+          "value": "value-4",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-a",
+      "details": {
+        "src": "node-c",
+        "msg_type": "read_request",
+        "msg_id": 36,
+        "payload": {
+          "read_id": 5,
+          "key": "item-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "read_response",
+        "msg_id": 39,
+        "payload": {
+          "read_id": 5,
+          "value": "value-4",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-a",
+        "msg_type": "read_response",
+        "msg_id": 39,
+        "payload": {
+          "read_id": 5,
+          "value": "value-4",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "read_complete",
+      "node_id": "node-c",
+      "details": {
+        "key": "item-4",
+        "value": "value-4",
+        "latency_ms": 98.9
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-b",
+        "msg_type": "read_response",
+        "msg_id": 38,
+        "payload": {
+          "read_id": 5,
+          "value": "value-4",
+          "version": 5
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-a",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-b",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "node-c",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-a",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_accepted",
+      "node_id": "node-a",
+      "details": {
+        "key": "item-0",
+        "value": "value-0",
+        "latency_ms": 0.0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-b",
+        "msg_type": "replicate",
+        "msg_id": 40,
+        "payload": {
+          "key": "item-0",
+          "value": "value-0",
+          "timestamp": 1216748.661216666
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "replicate",
+        "msg_id": 41,
+        "payload": {
+          "key": "item-0",
+          "value": "value-0",
+          "timestamp": 1216748.661216666
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 41,
+        "payload": {
+          "key": "item-0",
+          "value": "value-0",
+          "timestamp": 1216748.661216666
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-c",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-b",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 40,
+        "payload": {
+          "key": "item-0",
+          "value": "value-0",
+          "timestamp": 1216748.661216666
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-b",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-a",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_accepted",
+      "node_id": "node-a",
+      "details": {
+        "key": "item-1",
+        "value": "value-1",
+        "latency_ms": 0.0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-b",
+        "msg_type": "replicate",
+        "msg_id": 42,
+        "payload": {
+          "key": "item-1",
+          "value": "value-1",
+          "timestamp": 1216748.711596291
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "replicate",
+        "msg_id": 43,
+        "payload": {
+          "key": "item-1",
+          "value": "value-1",
+          "timestamp": 1216748.711596291
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 43,
+        "payload": {
+          "key": "item-1",
+          "value": "value-1",
+          "timestamp": 1216748.711596291
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-c",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-b",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 42,
+        "payload": {
+          "key": "item-1",
+          "value": "value-1",
+          "timestamp": 1216748.711596291
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-b",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-a",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_accepted",
+      "node_id": "node-a",
+      "details": {
+        "key": "item-2",
+        "value": "value-2",
+        "latency_ms": 0.0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-b",
+        "msg_type": "replicate",
+        "msg_id": 44,
+        "payload": {
+          "key": "item-2",
+          "value": "value-2",
+          "timestamp": 1216748.762679291
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "replicate",
+        "msg_id": 45,
+        "payload": {
+          "key": "item-2",
+          "value": "value-2",
+          "timestamp": 1216748.762679291
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 45,
+        "payload": {
+          "key": "item-2",
+          "value": "value-2",
+          "timestamp": 1216748.762679291
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-c",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-b",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 44,
+        "payload": {
+          "key": "item-2",
+          "value": "value-2",
+          "timestamp": 1216748.762679291
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-b",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-a",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2",
+          "item-3": "value-3"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_accepted",
+      "node_id": "node-a",
+      "details": {
+        "key": "item-3",
+        "value": "value-3",
+        "latency_ms": 0.0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-b",
+        "msg_type": "replicate",
+        "msg_id": 46,
+        "payload": {
+          "key": "item-3",
+          "value": "value-3",
+          "timestamp": 1216748.812832333
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "replicate",
+        "msg_id": 47,
+        "payload": {
+          "key": "item-3",
+          "value": "value-3",
+          "timestamp": 1216748.812832333
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 47,
+        "payload": {
+          "key": "item-3",
+          "value": "value-3",
+          "timestamp": 1216748.812832333
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-c",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2",
+          "item-3": "value-3"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-a",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2",
+          "item-3": "value-3",
+          "item-4": "value-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "write_accepted",
+      "node_id": "node-a",
+      "details": {
+        "key": "item-4",
+        "value": "value-4",
+        "latency_ms": 0.0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-b",
+        "msg_type": "replicate",
+        "msg_id": 48,
+        "payload": {
+          "key": "item-4",
+          "value": "value-4",
+          "timestamp": 1216748.863283583
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "node-a",
+      "details": {
+        "dst": "node-c",
+        "msg_type": "replicate",
+        "msg_id": 49,
+        "payload": {
+          "key": "item-4",
+          "value": "value-4",
+          "timestamp": 1216748.863283583
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-b",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 46,
+        "payload": {
+          "key": "item-3",
+          "value": "value-3",
+          "timestamp": 1216748.812832333
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-b",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2",
+          "item-3": "value-3"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-c",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 49,
+        "payload": {
+          "key": "item-4",
+          "value": "value-4",
+          "timestamp": 1216748.863283583
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-c",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2",
+          "item-3": "value-3",
+          "item-4": "value-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "node-b",
+      "details": {
+        "src": "node-a",
+        "msg_type": "replicate",
+        "msg_id": 48,
+        "payload": {
+          "key": "item-4",
+          "value": "value-4",
+          "timestamp": 1216748.863283583
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "node-b",
+      "details": {
+        "key": "data",
+        "value": {
+          "item-0": "value-0",
+          "item-1": "value-1",
+          "item-2": "value-2",
+          "item-3": "value-3",
+          "item-4": "value-4"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "read_complete",
+      "node_id": "node-c",
+      "details": {
+        "key": "item-0",
+        "value": "value-0",
+        "latency_ms": 0.0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "read_complete",
+      "node_id": "node-c",
+      "details": {
+        "key": "item-1",
+        "value": "value-1",
+        "latency_ms": 0.0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "read_complete",
+      "node_id": "node-c",
+      "details": {
+        "key": "item-2",
+        "value": "value-2",
+        "latency_ms": 0.0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "read_complete",
+      "node_id": "node-c",
+      "details": {
+        "key": "item-3",
+        "value": "value-3",
+        "latency_ms": 0.0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "read_complete",
+      "node_id": "node-c",
+      "details": {
+        "key": "item-4",
+        "value": "value-4",
+        "latency_ms": 0.0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "read_complete",
+      "node_id": "node-c",
+      "details": {
+        "key": "item-0",
+        "value": "value-0",
+        "latency_ms": 0.0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "read_complete",
+      "node_id": "node-c",
+      "details": {
+        "key": "item-1",
+        "value": "value-1",
+        "latency_ms": 0.0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "read_complete",
+      "node_id": "node-c",
+      "details": {
+        "key": "item-2",
+        "value": "value-2",
+        "latency_ms": 0.0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "read_complete",
+      "node_id": "node-c",
+      "details": {
+        "key": "item-3",
+        "value": "value-3",
+        "latency_ms": 0.0
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "read_complete",
+      "node_id": "node-c",
+      "details": {
+        "key": "item-4",
+        "value": "value-4",
+        "latency_ms": 0.0
+      }
+    }
+  ]
+}
