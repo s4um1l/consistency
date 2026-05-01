@@ -1,0 +1,512 @@
+{
+  "nodes": [
+    "mumbai",
+    "singapore",
+    "frankfurt"
+  ],
+  "chapter": "ch01",
+  "title": "Single Leader \u2014 Leader Failure",
+  "timeline": [
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "role",
+        "value": "leader"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "role",
+        "value": "follower"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "frankfurt",
+      "details": {
+        "key": "role",
+        "value": "follower"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "mumbai",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "singapore",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "frankfurt",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "client_write",
+        "msg_id": 0,
+        "payload": {
+          "key": "order_status",
+          "value": "confirmed"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "client_write",
+        "msg_id": 0,
+        "payload": {
+          "key": "order_status",
+          "value": "confirmed"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "order_status",
+        "value": "confirmed"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "write_confirmed",
+        "msg_id": 1,
+        "payload": {
+          "key": "order_status",
+          "value": "confirmed",
+          "seq": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "singapore",
+        "msg_type": "replicate",
+        "msg_id": 2,
+        "payload": {
+          "seq": 1,
+          "key": "order_status",
+          "value": "confirmed"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "frankfurt",
+        "msg_type": "replicate",
+        "msg_id": 3,
+        "payload": {
+          "seq": 1,
+          "key": "order_status",
+          "value": "confirmed"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "write_confirmed",
+        "msg_id": 1,
+        "payload": {
+          "key": "order_status",
+          "value": "confirmed",
+          "seq": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "frankfurt",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "replicate",
+        "msg_id": 3,
+        "payload": {
+          "seq": 1,
+          "key": "order_status",
+          "value": "confirmed"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "frankfurt",
+      "details": {
+        "key": "order_status",
+        "value": "confirmed"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "frankfurt",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "replicate_ack",
+        "msg_id": 4,
+        "payload": {
+          "seq": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "singapore",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "replicate",
+        "msg_id": 2,
+        "payload": {
+          "seq": 1,
+          "key": "order_status",
+          "value": "confirmed"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "order_status",
+        "value": "confirmed"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "singapore",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "replicate_ack",
+        "msg_id": 5,
+        "payload": {
+          "seq": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "singapore",
+        "msg_type": "replicate_ack",
+        "msg_id": 5,
+        "payload": {
+          "seq": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "frankfurt",
+        "msg_type": "replicate_ack",
+        "msg_id": 4,
+        "payload": {
+          "seq": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "client_write",
+        "msg_id": 6,
+        "payload": {
+          "key": "order_status",
+          "value": "dispatched"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "client_write",
+        "msg_id": 6,
+        "payload": {
+          "key": "order_status",
+          "value": "dispatched"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "order_status",
+        "value": "dispatched"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "write_confirmed",
+        "msg_id": 7,
+        "payload": {
+          "key": "order_status",
+          "value": "dispatched",
+          "seq": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "singapore",
+        "msg_type": "replicate",
+        "msg_id": 8,
+        "payload": {
+          "seq": 2,
+          "key": "order_status",
+          "value": "dispatched"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "frankfurt",
+        "msg_type": "replicate",
+        "msg_id": 9,
+        "payload": {
+          "seq": 2,
+          "key": "order_status",
+          "value": "dispatched"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "frankfurt",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "replicate",
+        "msg_id": 9,
+        "payload": {
+          "seq": 2,
+          "key": "order_status",
+          "value": "dispatched"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "frankfurt",
+      "details": {
+        "key": "order_status",
+        "value": "dispatched"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "frankfurt",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "replicate_ack",
+        "msg_id": 10,
+        "payload": {
+          "seq": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "write_confirmed",
+        "msg_id": 7,
+        "payload": {
+          "key": "order_status",
+          "value": "dispatched",
+          "seq": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "singapore",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "replicate",
+        "msg_id": 8,
+        "payload": {
+          "seq": 2,
+          "key": "order_status",
+          "value": "dispatched"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "order_status",
+        "value": "dispatched"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "singapore",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "replicate_ack",
+        "msg_id": 11,
+        "payload": {
+          "seq": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "frankfurt",
+        "msg_type": "replicate_ack",
+        "msg_id": 10,
+        "payload": {
+          "seq": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "singapore",
+        "msg_type": "replicate_ack",
+        "msg_id": 11,
+        "payload": {
+          "seq": 2
+        }
+      }
+    },
+    {
+      "time": 0.6,
+      "event_type": "crash",
+      "node_id": "mumbai",
+      "details": {}
+    },
+    {
+      "time": 0.6,
+      "event_type": "send",
+      "node_id": "singapore",
+      "details": {
+        "dst": "singapore",
+        "msg_type": "client_write",
+        "msg_id": 12,
+        "payload": {
+          "key": "order_status",
+          "value": "delivered"
+        }
+      }
+    },
+    {
+      "time": 0.6,
+      "event_type": "receive",
+      "node_id": "singapore",
+      "details": {
+        "src": "singapore",
+        "msg_type": "client_write",
+        "msg_id": 12,
+        "payload": {
+          "key": "order_status",
+          "value": "delivered"
+        }
+      }
+    },
+    {
+      "time": 0.6,
+      "event_type": "send",
+      "node_id": "singapore",
+      "details": {
+        "dst": "singapore",
+        "msg_type": "write_rejected",
+        "msg_id": 13,
+        "payload": {
+          "reason": "not_leader",
+          "key": "order_status"
+        }
+      }
+    },
+    {
+      "time": 0.6,
+      "event_type": "receive",
+      "node_id": "singapore",
+      "details": {
+        "src": "singapore",
+        "msg_type": "write_rejected",
+        "msg_id": 13,
+        "payload": {
+          "reason": "not_leader",
+          "key": "order_status"
+        }
+      }
+    }
+  ]
+}

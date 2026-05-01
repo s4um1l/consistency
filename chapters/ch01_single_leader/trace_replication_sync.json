@@ -1,0 +1,506 @@
+{
+  "nodes": [
+    "mumbai",
+    "singapore",
+    "frankfurt"
+  ],
+  "chapter": "ch01",
+  "title": "Single Leader \u2014 SYNC Replication",
+  "timeline": [
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "role",
+        "value": "leader"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "role",
+        "value": "follower"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "frankfurt",
+      "details": {
+        "key": "role",
+        "value": "follower"
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "mumbai",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "singapore",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "start",
+      "node_id": "frankfurt",
+      "details": {}
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "client_write",
+        "msg_id": 14,
+        "payload": {
+          "key": "menu_price",
+          "value": 299
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "client_write",
+        "msg_id": 14,
+        "payload": {
+          "key": "menu_price",
+          "value": 299
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "menu_price",
+        "value": 299
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "singapore",
+        "msg_type": "replicate",
+        "msg_id": 15,
+        "payload": {
+          "seq": 1,
+          "key": "menu_price",
+          "value": 299
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "frankfurt",
+        "msg_type": "replicate",
+        "msg_id": 16,
+        "payload": {
+          "seq": 1,
+          "key": "menu_price",
+          "value": 299
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "singapore",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "replicate",
+        "msg_id": 15,
+        "payload": {
+          "seq": 1,
+          "key": "menu_price",
+          "value": 299
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "menu_price",
+        "value": 299
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "singapore",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "replicate_ack",
+        "msg_id": 17,
+        "payload": {
+          "seq": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "frankfurt",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "replicate",
+        "msg_id": 16,
+        "payload": {
+          "seq": 1,
+          "key": "menu_price",
+          "value": 299
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "frankfurt",
+      "details": {
+        "key": "menu_price",
+        "value": 299
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "frankfurt",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "replicate_ack",
+        "msg_id": 18,
+        "payload": {
+          "seq": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "singapore",
+        "msg_type": "replicate_ack",
+        "msg_id": 17,
+        "payload": {
+          "seq": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "frankfurt",
+        "msg_type": "replicate_ack",
+        "msg_id": 18,
+        "payload": {
+          "seq": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "write_confirmed",
+        "msg_id": 19,
+        "payload": {
+          "key": "menu_price",
+          "value": 299,
+          "seq": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "write_confirmed",
+        "msg_id": 19,
+        "payload": {
+          "key": "menu_price",
+          "value": 299,
+          "seq": 1
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "client_write",
+        "msg_id": 20,
+        "payload": {
+          "key": "menu_price",
+          "value": 349
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "client_write",
+        "msg_id": 20,
+        "payload": {
+          "key": "menu_price",
+          "value": 349
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "mumbai",
+      "details": {
+        "key": "menu_price",
+        "value": 349
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "singapore",
+        "msg_type": "replicate",
+        "msg_id": 21,
+        "payload": {
+          "seq": 2,
+          "key": "menu_price",
+          "value": 349
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "frankfurt",
+        "msg_type": "replicate",
+        "msg_id": 22,
+        "payload": {
+          "seq": 2,
+          "key": "menu_price",
+          "value": 349
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "singapore",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "replicate",
+        "msg_id": 21,
+        "payload": {
+          "seq": 2,
+          "key": "menu_price",
+          "value": 349
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "singapore",
+      "details": {
+        "key": "menu_price",
+        "value": 349
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "singapore",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "replicate_ack",
+        "msg_id": 23,
+        "payload": {
+          "seq": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "singapore",
+        "msg_type": "replicate_ack",
+        "msg_id": 23,
+        "payload": {
+          "seq": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "frankfurt",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "replicate",
+        "msg_id": 22,
+        "payload": {
+          "seq": 2,
+          "key": "menu_price",
+          "value": 349
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "state_change",
+      "node_id": "frankfurt",
+      "details": {
+        "key": "menu_price",
+        "value": 349
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "frankfurt",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "replicate_ack",
+        "msg_id": 24,
+        "payload": {
+          "seq": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "frankfurt",
+        "msg_type": "replicate_ack",
+        "msg_id": 24,
+        "payload": {
+          "seq": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "write_confirmed",
+        "msg_id": 25,
+        "payload": {
+          "key": "menu_price",
+          "value": 349,
+          "seq": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "write_confirmed",
+        "msg_id": 25,
+        "payload": {
+          "key": "menu_price",
+          "value": 349,
+          "seq": 2
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "mumbai",
+      "details": {
+        "dst": "singapore",
+        "msg_type": "client_read",
+        "msg_id": 26,
+        "payload": {
+          "key": "menu_price"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "singapore",
+      "details": {
+        "src": "mumbai",
+        "msg_type": "client_read",
+        "msg_id": 26,
+        "payload": {
+          "key": "menu_price"
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "send",
+      "node_id": "singapore",
+      "details": {
+        "dst": "mumbai",
+        "msg_type": "read_response",
+        "msg_id": 27,
+        "payload": {
+          "key": "menu_price",
+          "value": 349,
+          "found": true
+        }
+      }
+    },
+    {
+      "time": 0.0,
+      "event_type": "receive",
+      "node_id": "mumbai",
+      "details": {
+        "src": "singapore",
+        "msg_type": "read_response",
+        "msg_id": 27,
+        "payload": {
+          "key": "menu_price",
+          "value": 349,
+          "found": true
+        }
+      }
+    }
+  ]
+}
